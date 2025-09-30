@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Meta / SEO -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redes Daycare — Fun Start, Bright Future | Bengaluru</title>
+  <meta name="description" content="Redes Daycare Bengaluru — a safe joyful place for kids to learn, play & grow. Programs for ages 1-6, creative play, early learning, activities, and caring staff." />
+  <meta name="keywords" content="daycare, preschool, kindergarten, bengaluru, early learning, kids, childcare" />
+  <link rel="canonical" href="https://www.redescreation.in" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind Play CDN (suitable for prototypes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- A little Tailwind config for customizing -->
+  <script>
+    tailwind.config = {
+      theme: { 
+        extend: {
+          colors: {
+            'brand-peach': '#ffece6',
+            'brand-pink': '#ffdfe6',
+            'brand-coral': '#ff8b6a',
+            'brand-brown': '#4b1f1f',
+            'brand-yellow': '#ffcf66',
+            'accent-green': '#7ddc92',
+            'muted': '#f8ede9'
+          },
+          fontFamily: {
+            'display': ['"Poppins"', 'ui-sans-serif', 'system-ui'],
+            'body': ['"Nunito"', 'ui-sans-serif', 'system-ui']
+          },
+          maxWidth: {
+            '6x1': '1200px' /* requested max-width name in prior instruction */
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <!-- Micro CSS for a few things not covered by Tailwind classes -->
+  <style>
+    :root{
+      --brand-brown:#4b1f1f;
+      --brand-coral:#ff8b6a;
+      --brand-peach:#fff2ee;
+      --brand-yellow:#ffcf66;
+      --soft-dashed: rgba(255,139,106,0.18);
+    }
+
+    /* Smooth animations defaults */
+    .animate-float {
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* dotted border used across cards */
+    .dashed-card {
+      border-radius: 16px;
+      border: 3px dashed rgba(255,139,106,0.18);
+      background: rgba(255,250,248,0.6);
+    }
+
+    /* lightbox overlay */
+    .lightbox {
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+    }
+
+    /* maintain hero image cover on video fallback */
+    .hero-media {
+      min-height: 420px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    /* small helper for circular image frames */
+    .circle-frame {
+      clip-path: circle(50% at 50% 50%);
+    }
+
+    /* custom scrollbar for wide carousels */
+    .thin-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(75,31,31,0.2);
+      border-radius: 999px;
+    }
+
+    /* badges */
+    .ghost-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,139,106,0.15);
+    }
+  </style>
+</head>
+<body class="font-body bg-brand-peach text-brand-brown antialiased">
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/30 border-b border-white/30">
+    <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20" aria-label="Primary Navigation">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Daycare Home">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Redes Daycare logo" class="w-12 h-12 rounded-full shadow-sm" />
+            <div>
+              <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+              <div class="text-xs -mt-1 text-brand-brown/70">Bengaluru — Play • Learn • Grow</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="index.html" class="text-sm font-semibold hover:text-brand-coral transition">Home</a>
+          <a href="about.html" class="text-sm font-semibold hover:text-brand-coral transition">About</a>
+          <a href="programs.html" class="text-sm font-semibold hover:text-brand-coral transition">Programs</a>
+          <a href="testimonials.html" class="text-sm font-semibold hover:text-brand-coral transition">Testimonials</a>
+          <a href="blog.html" class="text-sm font-semibold hover:text-brand-coral transition">Blog</a>
+          <a href="contact.html" class="text-sm font-semibold hover:text-brand-coral transition">Contact</a>
+          <a href="about.html" class="text-sm font-semibold text-white bg-brand-coral px-4 py-2 rounded-lg shadow-sm hover:brightness-95 transition">Enroll Now</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="searchToggle" class="p-2 rounded-md hover:bg-white/30" title="Search" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          </button>
+          <button id="mobileOpen" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-md hover:bg-white/30" title="Open Menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 w-80 z-50 transform translate-x-full transition-transform bg-brand-pink shadow-2xl md:hidden" aria-hidden="true" role="dialog" aria-label="Mobile Menu">
+      <div class="px-6 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo small" class="w-10 h-10 rounded-full" />
+            <div>
+              <div class="font-display text-lg">Redes Daycare</div>
+              <div class="text-xs text-brand-brown/60">Bengaluru</div>
+            </div>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md hover:bg-white/30" aria-label="Close menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <a href="index.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Home</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+          <a href="programs.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Programs</a>
+          <a href="testimonials.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Testimonials</a>
+          <a href="blog.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Blog</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+        </div>
+
+        <div class="mt-8">
+          <div class="text-xs text-brand-brown/60 mb-2">Follow us</div>
+          <div class="flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="twitter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section id="hero" class="hero-media" style="background-image: url('https://images.unsplash.com/photo-1542635181-459b1b4a5b06?q=80&w=1600&auto=format&fit=crop');">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 items-center min-h-[520px]">
+          <div class="py-16">
+            <div class="bg-white/70 inline-flex items-center gap-2 rounded-full px-3 py-1 shadow-sm mb-5">
+              <span class="text-xs font-semibold text-brand-coral">Play • Learn • Grow</span>
+            </div>
+
+            <h1 class="text-5xl lg:text-6xl font-display leading-tight text-brand-brown drop-shadow-sm">Fun Start <br class="hidden lg:block" /> <span class="text-brand-coral">Here</span></h1>
+            <p class="mt-6 text-lg text-brand-brown/80 max-w-xl">A place to play, learn, and grow together for young children. At Redes Daycare, every child discovers a colorful world, new friends, and fun adventures.</p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#contact" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-brand-coral text-white font-semibold shadow hover:scale-105 transition transform">Enroll Now</a>
+              <a href="#programs" class="inline-flex items-center gap-2 px-5 py-3 rounded-full ghost-btn text-brand-brown font-semibold">Explore Programs</a>
+            </div>
+
+            <!-- Rating / Stats -->
+            <div class="mt-8 flex items-center gap-6">
+              <div class="flex items-center gap-2">
+                <div class="text-sm">Rating:</div>
+                <div class="flex items-center gap-1">
+                  <!-- 5 stars -->
+                  <svg class="w-4 h-4 text-brand-yellow" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-brand-yellow" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-brand-yellow" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-brand-yellow" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-brand-yellow/80" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                </div>
+                <div class="text-sm text-brand-brown/70">(4.5 / 5)</div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="rounded-full bg-brand-pink w-12 h-12 flex items-center justify-center shadow">
+                  <svg class="w-6 h-6 text-brand-coral" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm-9 9a9 9 0 0118 0H3z"/></svg>
+                </div>
+                <div>
+                  <div class="text-2xl font-extrabold">2500+</div>
+                  <div class="text-xs text-brand-brown/70">Happy families</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side - playful cutout images -->
+          <div class="hidden lg:block relative p-6">
+            <div class="absolute -left-10 top-12 w-[260px] h-[340px] dashed-card p-4 transform rotate-[4deg]">
+              <img src="https://tse2.mm.bing.net/th/id/OIP.6TPRB1DvIU4xdncTKJ_OaQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Toddler playing" class="w-full h-full object-cover rounded-lg" />
+            </div>
+
+            <div class="absolute left-36 top-36 w-[220px] h-[220px] rounded-lg border-4 border-dashed border-brand-pink p-2">
+              <img src="https://tse2.mm.bing.net/th/id/OIP.6TPRB1DvIU4xdncTKJ_OaQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kid stacking blocks" class="w-full h-full object-cover rounded-lg" />
+            </div>
+
+            <div class="absolute right-0 bottom-12 w-40 h-40 rounded-full bg-brand-yellow flex items-center justify-center shadow animate-float">
+              <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16 5.5 20l2-7L2 9h7z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs by Age -->
+    <section id="programs" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-4xl font-display">Programs by Age</h2>
+          <p class="mt-3 text-brand-brown/70 max-w-2xl mx-auto">Tailored play-based programs to meet developmental needs from infants to kindergarteners.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article class="p-6 bg-white/60 rounded-2xl dashed-card shadow-sm transform hover:-translate-y-2 transition" aria-labelledby="prog1">
+            <div class="flex items-center justify-between">
+              <h3 id="prog1" class="text-2xl font-bold">Age 1-3</h3>
+              <div class="text-brand-coral font-semibold">Tiny Steps</div>
+            </div>
+            <p class="mt-4 text-sm text-brand-brown/70">Sensory exploration, gentle routines, and loving care to support early growth and attachment.</p>
+            <div class="mt-4 rounded-xl overflow-hidden">
+              <img src="https://www.health-challenges.com/wp-content/uploads/2018/07/photo_25347_1486963508.jpg" alt="age 1-3 activity" class="w-full h-56 object-cover" />
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#contact" class="text-sm font-semibold text-brand-coral hover:underline">Learn more →</a>
+              <div class="text-xs text-brand-brown/60">Open spots: <span class="font-bold">8</span></div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="p-6 bg-white/60 rounded-2xl dashed-card shadow-sm transform hover:-translate-y-2 transition" aria-labelledby="prog2">
+            <div class="flex items-center justify-between">
+              <h3 id="prog2" class="text-2xl font-bold">Age 2-3</h3>
+              <div class="text-brand-coral font-semibold">Play & Explore</div>
+            </div>
+            <p class="mt-4 text-sm text-brand-brown/70">Expressive play, early social skills and guided exploration to build curiosity and confidence.</p>
+            <div class="mt-4 rounded-xl overflow-hidden">
+              <img src="https://www.health-challenges.com/wp-content/uploads/2018/07/photo_25347_1486963508.jpg" alt="age 2-3 activity" class="w-full h-56 object-cover" />
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#contact" class="text-sm font-semibold text-brand-coral hover:underline">Learn more →</a>
+              <div class="text-xs text-brand-brown/60">Open spots: <span class="font-bold">6</span></div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="p-6 bg-white/60 rounded-2xl dashed-card shadow-sm transform hover:-translate-y-2 transition" aria-labelledby="prog3">
+            <div class="flex items-center justify-between">
+              <h3 id="prog3" class="text-2xl font-bold">Age 4-6</h3>
+              <div class="text-brand-coral font-semibold">Kinder Ready</div>
+            </div>
+            <p class="mt-4 text-sm text-brand-brown/70">Structured activities, early literacy and numeracy, and social development for school readiness.</p>
+            <div class="mt-4 rounded-xl overflow-hidden">
+              <img src="https://www.health-challenges.com/wp-content/uploads/2018/07/photo_25347_1486963508.jpg" alt="age 4-6 activity" class="w-full h-56 object-cover" />
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#contact" class="text-sm font-semibold text-brand-coral hover:underline">Learn more →</a>
+              <div class="text-xs text-brand-brown/60">Open spots: <span class="font-bold">4</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Feels Like Play -->
+    <section id="learning" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="relative">
+              <div class="w-full h-[420px] rounded-2xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Kids learning" class="w-full h-full object-cover" />
+              </div>
+              <div class="absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-brand-yellow flex items-center justify-center shadow animate-float">
+                <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16 5.5 20l2-7L2 9h7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="inline-block bg-white/70 px-3 py-1 rounded-full text-xs mb-4">Playzio Kids</div>
+            <h2 class="text-4xl font-display">Learning Feels Like Play</h2>
+            <p class="text-brand-brown/70 mt-4">Learning starts with curiosity and grows through joyful exploration. We design experiences that nurture cognitive, social and emotional growth.</p>
+
+            <div class="mt-8 space-y-4">
+              <div class="p-5 dashed-card rounded-xl">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-lg bg-brand-pink flex items-center justify-center">
+                    <svg class="w-6 h-6 text-brand-coral" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9 9 0 019 9v1h-4v9H7v-9H3v-1a9 9 0 019-9z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Growing Minds</h3>
+                    <p class="text-sm text-brand-brown/70 mt-1">Curiosity-led activities and playful experiments that build thinking skills and confidence.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 dashed-card rounded-xl">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-lg bg-brand-yellow flex items-center justify-center">
+                    <svg class="w-6 h-6 text-brand-brown" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold">Tiny Steps</h3>
+                    <p class="text-sm text-brand-brown/70 mt-1">Nurturing every child with love, care and encouragement every step of the way.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer - Carousel style -->
+    <section id="activities" class="py-16 bg-brand-pink/40">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-3xl font-display">What We Offer</h2>
+          <a href="#programs" class="text-sm text-brand-coral font-semibold">Read More →</a>
+        </div>
+
+        <div class="overflow-hidden">
+          <div id="servicesCarousel" class="flex gap-6 transition-all thin-scroll overflow-x-auto pb-4">
+            <!-- service card -->
+            <div class="min-w-[320px] p-6 dashed-card rounded-2xl bg-white/80">
+              <div class="flex items-center justify-between">
+                <div class="text-brand-coral text-3xl">➤</div>
+                <h3 class="text-2xl font-bold">Early Math & Basic Logic</h3>
+              </div>
+              <p class="mt-3 text-sm text-brand-brown/70">Playful number games and hands-on puzzles to introduce math ideas and reasoning.</p>
+              <div class="mt-4 rounded-xl overflow-hidden">
+                <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="early math" class="w-full h-40 object-cover rounded-lg" />
+              </div>
+            </div>
+
+            <div class="min-w-[320px] p-6 dashed-card rounded-2xl bg-white/80">
+              <div class="flex items-center justify-between">
+                <div class="text-brand-coral text-3xl">➤</div>
+                <h3 class="text-2xl font-bold">Fun Music & Movement</h3>
+              </div>
+              <p class="mt-3 text-sm text-brand-brown/70">Rhythms, songs and dance to build coordination and joy.</p>
+              <div class="mt-4 rounded-xl overflow-hidden">
+                <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="music" class="w-full h-40 object-cover rounded-lg" />
+              </div>
+            </div>
+
+            <div class="min-w-[320px] p-6 dashed-card rounded-2xl bg-white/80">
+              <div class="flex items-center justify-between">
+                <div class="text-brand-coral text-3xl">➤</div>
+                <h3 class="text-2xl font-bold">Story Time Adventures</h3>
+              </div>
+              <p class="mt-3 text-sm text-brand-brown/70">Imaginative storytelling and role play to spark language and creativity.</p>
+              <div class="mt-4 rounded-xl overflow-hidden">
+                <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="story time" class="w-full h-40 object-cover rounded-lg" />
+              </div>
+            </div>
+
+            <div class="min-w-[320px] p-6 dashed-card rounded-2xl bg-white/80">
+              <div class="flex items-center justify-between">
+                <div class="text-brand-coral text-3xl">➤</div>
+                <h3 class="text-2xl font-bold">Art Time & Crafting</h3>
+              </div>
+              <p class="mt-3 text-sm text-brand-brown/70">Hands-on creativity with painting, clay and collage projects.</p>
+              <div class="mt-4 rounded-xl overflow-hidden">
+                <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="art time" class="w-full h-40 object-cover rounded-lg" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <div class="inline-flex items-center gap-2">
+            <button id="carouselPrev" class="px-4 py-2 rounded-full bg-white/60 hover:bg-white">Prev</button>
+            <button id="carouselNext" class="px-4 py-2 rounded-full bg-brand-coral text-white hover:brightness-95">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Fun Activity (media + bullets) -->
+    <section id="fun" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-display">Our Fun Activity</h2>
+          <p class="mt-3 text-brand-brown/70 max-w-2xl mx-auto">We design daily activities that encourage exploration, creativity and social play.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-20 h-20 circle-frame overflow-hidden">
+                <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="painting activity" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <h3 class="font-bold text-xl">Creative Play</h3>
+                <ul class="mt-2 text-sm text-brand-brown/70 space-y-1">
+                  <li>• Painting and clay art</li>
+                  <li>• Building with blocks</li>
+                  <li>• Costume corner</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-20 h-20 circle-frame overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=400&auto=format&fit=crop" alt="outdoor time" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <h3 class="font-bold text-xl">Outdoor Time</h3>
+                <ul class="mt-2 text-sm text-brand-brown/70 space-y-1">
+                  <li>• Playground games</li>
+                  <li>• Mini gardening</li>
+                  <li>• Dance in the sun</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-20 h-20 circle-frame overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=400&auto=format&fit=crop" alt="music time" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <h3 class="font-bold text-xl">Music & Movement</h3>
+                <ul class="mt-2 text-sm text-brand-brown/70 space-y-1">
+                  <li>• Singing together</li>
+                  <li>• Rhythm games</li>
+                  <li>• Movement circles</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-2 p-6 dashed-card rounded-xl">
+            <div class="relative">
+              <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="children activity video poster" class="w-full h-[420px] object-cover rounded-lg" />
+              <button id="playVideo" class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-brand-coral text-white p-4 rounded-full shadow-lg">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery / Portfolio with filters -->
+    <section id="gallery" class="py-16 bg-brand-pink/30">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-display">Gallery</h2>
+          <p class="mt-3 text-brand-brown/70">Moments from our classrooms, playground and events.</p>
+        </div>
+
+        <div class="flex items-center gap-3 justify-center mb-6">
+          <button class="filterBtn px-3 py-2 rounded-full bg-white/80" data-filter="all">All</button>
+          <button class="filterBtn px-3 py-2 rounded-full bg-white/20" data-filter="indoor">Indoor</button>
+          <button class="filterBtn px-3 py-2 rounded-full bg-white/20" data-filter="outdoor">Outdoor</button>
+          <button class="filterBtn px-3 py-2 rounded-full bg-white/20" data-filter="events">Events</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Gallery item -->
+          <div class="gallery-item rounded-lg overflow-hidden cursor-pointer" data-type="indoor" data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&auto=format&fit=crop" alt="kids playing blocks" class="w-full h-40 object-cover" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Block Play</h4>
+              <p class="text-xs text-brand-brown/70">Building imagination and fine motor skills.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-lg overflow-hidden cursor-pointer" data-type="outdoor" data-src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=600&auto=format&fit=crop" alt="kids outdoors" class="w-full h-40 object-cover" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Playground</h4>
+              <p class="text-xs text-brand-brown/70">Fresh air and active play.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-lg overflow-hidden cursor-pointer" data-type="events" data-src="https://images.unsplash.com/photo-1497005367839-6e852de72767?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1497005367839-6e852de72767?q=80&w=600&auto=format&fit=crop" alt="class event" class="w-full h-40 object-cover" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Story Festival</h4>
+              <p class="text-xs text-brand-brown/70">Family & classroom events.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-lg overflow-hidden cursor-pointer" data-type="indoor" data-src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png">
+            <img src="https://www.jackrabbitcare.com/wp-content/uploads/2022/05/classroom-child-care-center-colorful-blocks-toys.png" alt="kids painting" class="w-full h-40 object-cover" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Art Time</h4>
+              <p class="text-xs text-brand-brown/70">Creative projects and exploration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox element (hidden) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center lightbox p-4">
+      <div class="max-w-4xl w-full rounded-lg overflow-hidden bg-white">
+        <div class="relative">
+          <button id="lightboxClose" class="absolute right-4 top-4 p-2 rounded-full bg-white shadow">✕</button>
+          <img id="lightboxImg" src="" alt="gallery preview" class="w-full h-[70vh] object-cover" />
+        </div>
+        <div class="p-4 text-center">
+          <p class="text-sm text-brand-brown/80">Image preview — Redes Daycare Gallery</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-display">What Parents Say</h2>
+        <p class="mt-3 text-brand-brown/70">Real feedback from families who trust us.</p>
+
+        <div class="mt-8 relative">
+          <div id="testimonialCarousel" class="flex gap-6 overflow-hidden">
+            <div class="min-w-full bg-white/70 p-6 rounded-2xl dashed-card">
+              <div class="flex items-start gap-4">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="parent 1" class="w-14 h-14 rounded-full" />
+                <div>
+                  <p class="font-semibold">Anita R.</p>
+                  <p class="text-sm text-brand-brown/70 mt-2">"Our child has grown so much since joining Redes. The staff are caring and the activities are thoughtful and engaging."</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="min-w-full bg-white/70 p-6 rounded-2xl dashed-card">
+              <div class="flex items-start gap-4">
+                <img src="https://images.unsplash.com/photo-1545996124-1b97c7a2d53f?q=80&w=120&auto=format&fit=crop" alt="parent 2" class="w-14 h-14 rounded-full" />
+                <div>
+                  <p class="font-semibold">Karthik S.</p>
+                  <p class="text-sm text-brand-brown/70 mt-2">"Wonderful learning environment — my daughter looks forward to going every day."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button id="testPrev" class="px-3 py-1 rounded-full bg-white/60">◀</button>
+            <button id="testNext" class="px-3 py-1 rounded-full bg-brand-coral text-white">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-16 bg-brand-pink/20">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-display">Pricing & Packages</h2>
+          <p class="mt-2 text-brand-brown/70">Simple plans for busy families. Choose the one that fits your needs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl dashed-card bg-white/80 shadow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold">Basic</h3>
+              <div class="text-sm text-brand-brown/70">Monthly</div>
+            </div>
+            <div class="mt-4 text-3xl font-extrabold">₹6,000 <span class="text-sm text-brand-brown/70 font-medium">/ month</span></div>
+            <ul class="mt-4 text-sm text-brand-brown/70 space-y-2">
+              <li>• Half-day program</li>
+              <li>• Creative play</li>
+              <li>• Snack & nap</li>
+            </ul>
+            <div class="mt-6">
+              <button class="w-full py-2 rounded-full bg-white/60">Sign Up</button>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl dashed-card bg-brand-coral text-white shadow-lg transform scale-105">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold">Standard</h3>
+              <div class="text-sm">Most Popular</div>
+            </div>
+            <div class="mt-4 text-3xl font-extrabold">₹9,500 <span class="text-sm font-medium">/ month</span></div>
+            <ul class="mt-4 text-sm space-y-2">
+              <li>• Full-day program</li>
+              <li>• Nutritious lunch</li>
+              <li>• Enrichment activities</li>
+            </ul>
+            <div class="mt-6">
+              <button class="w-full py-2 rounded-full bg-white text-brand-coral font-bold">Get Started</button>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl dashed-card bg-white/80 shadow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold">Premium</h3>
+              <div class="text-sm text-brand-brown/70">Monthly</div>
+            </div>
+            <div class="mt-4 text-3xl font-extrabold">₹14,000 <span class="text-sm text-brand-brown/70 font-medium">/ month</span></div>
+            <ul class="mt-4 text-sm text-brand-brown/70 space-y-2">
+              <li>• Small group ratio</li>
+              <li>• Special workshops</li>
+              <li>• Priority pickup</li>
+            </ul>
+            <div class="mt-6">
+              <button class="w-full py-2 rounded-full bg-white/60">Sign Up</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog / News -->
+    <section id="blog" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-display">From Our Blog</h2>
+          <p class="mt-2 text-brand-brown/70">Helpful articles, parenting tips and classroom highlights.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl overflow-hidden dashed-card bg-white/80">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=900&auto=format&fit=crop" alt="blog 1" class="w-full h-44 object-cover" />
+            <div class="p-4">
+              <h3 class="font-bold">Encouraging Curiosity in Early Years</h3>
+              <p class="mt-2 text-sm text-brand-brown/70">Practical strategies to foster curiosity and exploration at home.</p>
+              <a href="#" class="mt-3 inline-block text-brand-coral font-semibold">Read more →</a>
+            </div>
+          </article>
+
+          <article class="rounded-2xl overflow-hidden dashed-card bg-white/80">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=900&auto=format&fit=crop" alt="blog 2" class="w-full h-44 object-cover" />
+            <div class="p-4">
+              <h3 class="font-bold">Play-based Math Activities</h3>
+              <p class="mt-2 text-sm text-brand-brown/70">Simple fun ways to introduce counting, sorting and patterns.</p>
+              <a href="#" class="mt-3 inline-block text-brand-coral font-semibold">Read more →</a>
+            </div>
+          </article>
+
+          <article class="rounded-2xl overflow-hidden dashed-card bg-white/80">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=900&auto=format&fit=crop" alt="blog 3" class="w-full h-44 object-cover" />
+            <div class="p-4">
+              <h3 class="font-bold">Garden Activities for Little Hands</h3>
+              <p class="mt-2 text-sm text-brand-brown/70">How to set up a mini garden and teach kids about nature.</p>
+              <a href="#" class="mt-3 inline-block text-brand-coral font-semibold">Read more →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 bg-brand-pink/30">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-display">Frequently Asked Questions</h2>
+          <p class="mt-2 text-brand-brown/70">Common questions about enrollment, safety and curriculum.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">What are your operating hours?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">We are open Monday to Friday, 8:00 AM to 6:00 PM. We offer extended care options on request.</div>
+            </div>
+
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">How do I enroll?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">Fill the enrollment form in the Contact section or reach out to info@redescreation.in and we will guide you through the process.</div>
+            </div>
+
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">Do you provide meals?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">Yes — nutritious snacks are provided. Lunch is included with full-day and premium plans.</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">What is your teacher-child ratio?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">We maintain small group sizes: typically 1:6 for toddlers and 1:10 for preschool groups.</div>
+            </div>
+
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">Do you accept drop-ins?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">Occasional drop-ins may be available depending on capacity. Please call ahead to confirm.</div>
+            </div>
+
+            <div class="bg-white/80 dashed-card p-4 rounded-lg">
+              <button class="faqToggle w-full text-left flex items-center justify-between" aria-expanded="false">
+                <span class="font-semibold">Are you licensed and insured?</span>
+                <span class="text-brand-coral">+</span>
+              </button>
+              <div class="faqContent mt-3 hidden text-sm text-brand-brown/70">Yes — Redes Daycare is licensed and follows local safety and hygiene regulations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-3xl font-display">Get in Touch</h2>
+            <p class="mt-2 text-brand-brown/70">Have questions or want to visit? Send us a message and we'll respond quickly.</p>
+
+            <form id="contactForm" class="mt-6 space-y-4 bg-white/80 p-6 rounded-2xl dashed-card" aria-label="Contact form">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="block">
+                  <span class="text-sm">Full name</span>
+                  <input required name="name" class="mt-1 block w-full rounded-md border-gray-200 p-3" placeholder="Your name" />
+                </label>
+                <label class="block">
+                  <span class="text-sm">Phone</span>
+                  <input required name="phone" class="mt-1 block w-full rounded-md border-gray-200 p-3" placeholder="+91 9xxxxxxxxx" />
+                </label>
+              </div>
+
+              <label class="block">
+                <span class="text-sm">Email</span>
+                <input required name="email" type="email" class="mt-1 block w-full rounded-md border-gray-200 p-3" placeholder="you@example.com" />
+              </label>
+
+              <label class="block">
+                <span class="text-sm">Message</span>
+                <textarea name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-200 p-3" placeholder="Tell us about your child or schedule"></textarea>
+              </label>
+
+              <div class="flex items-center gap-4">
+                <button type="submit" class="px-6 py-3 rounded-full bg-brand-coral text-white font-semibold">Send Message</button>
+                <button type="button" id="callBtn" class="px-4 py-2 rounded-full bg-white/60">Call +91 96766 59153</button>
+              </div>
+
+              <div class="mt-3 text-xs text-brand-brown/70">
+                By contacting us you agree to receive messages from Redes Daycare. We respect your privacy.
+              </div>
+            </form>
+
+            <div class="mt-6 space-y-3">
+              <div class="p-4 bg-white/80 rounded-lg dashed-card">
+                <div class="font-semibold">Address</div>
+                <div class="text-sm text-brand-brown/70">Bengaluru, Karnataka, India</div>
+              </div>
+
+              <div class="p-4 bg-white/80 rounded-lg dashed-card">
+                <div class="font-semibold">Email</div>
+                <div class="text-sm text-brand-brown/70">info@redescreation.in</div>
+              </div>
+
+              <div class="p-4 bg-white/80 rounded-lg dashed-card">
+                <div class="font-semibold">Website</div>
+                <div class="text-sm text-brand-brown/70">www.redescreation.in</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-3">Visit Us</h3>
+            <!-- Google Maps embed showing Bengaluru -->
+            <div class="rounded-lg overflow-hidden border-2 border-dashed">
+              <iframe
+                width="100%" height="420" frameborder="0"
+                src="https://www.google.com/maps?q=Bengaluru,+Karnataka,+India&output=embed"
+                aria-label="Map showing Bengaluru location"
+                loading="lazy"></iframe>
+            </div>
+
+            <div class="mt-6 flex items-center gap-4">
+              <a href="#" class="p-3 rounded-full bg-white/80 shadow" aria-label="facebook"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg></a>
+              <a href="#" class="p-3 rounded-full bg-white/80 shadow" aria-label="instagram"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg></a>
+              <a href="#" class="p-3 rounded-full bg-white/80 shadow" aria-label="twitter"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg></a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer class="bg-[--brand-brown] text-white py-10">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+            <p class="mt-2 text-sm text-white/80">Play • Learn • Grow — Bengaluru</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Programs</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="programs.html" class="hover:underline">Age 1-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 2-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 4-6</a></li>
+              <li><a href="#activities" class="hover:underline">Activities</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Resources</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="testimonials.html" class="hover:underline">Testimonials</a></li>
+              <li><a href="#faq" class="hover:underline">FAQ</a></li>
+              <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <div class="mt-3 text-sm">
+              <div><i class="fa-solid fa-location-dot"></i> Bengaluru, India</div>
+              <div class="mt-1"><i class="fa-solid fa-phone"></i> +91 96766 59153</div>
+              <div class="mt-1"><i class="fa-solid fa-envelope"></i> info@redescreation.in</div>
+              <div class="mt-1"><a href="https://www.redescreation.in" class="underline">www.redescreation.in</a></div>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 text-sm text-center text-white/80">
+          © <span id="footerYear"></span> Redes Daycare. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+  <!-- JavaScript for interactions and animations -->
+  <script>
+    // initialize AOS
+    if (window.AOS) {
+      AOS.init({ once: true, duration: 700, offset: 80 });
+    }
+
+    // set current year
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+     /* Mobile menu toggle */
+    const mobileOpen = document.getElementById('mobileOpen');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    mobileOpen.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileOpen.setAttribute('aria-expanded', 'true');
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileOpen.setAttribute('aria-expanded', 'false');
+    }); 
+
+    /* simple gallery lightbox */
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        lightboxImg.src = src;
+        lightbox.classList.remove('hidden');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+
+    // close lightbox on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        lightbox.classList.add('hidden');
+      }
+    });
+
+    /* Carousel for services - simple next/prev by scrolling */
+    const services = document.getElementById('servicesCarousel');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+
+    prevBtn.addEventListener('click', () => {
+      services.scrollBy({ left: -340, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      services.scrollBy({ left: 340, behavior: 'smooth' });
+    });
+
+    /* Testimonial carousel */
+    const testCarousel = document.getElementById('testimonialCarousel');
+    const testPrev = document.getElementById('testPrev');
+    const testNext = document.getElementById('testNext');
+    let testIndex = 0;
+
+    testPrev.addEventListener('click', () => {
+      testIndex = Math.max(0, testIndex - 1);
+      testCarousel.style.transform = `translateX(-${testIndex * 100}%)`;
+    });
+    testNext.addEventListener('click', () => {
+      const max = testCarousel.children.length - 1;
+      testIndex = Math.min(max, testIndex + 1);
+      testCarousel.style.transform = `translateX(-${testIndex * 100}%)`;
+    });
+
+    // Auto-advance testimonials
+    setInterval(() => {
+      const max = testCarousel.children.length - 1;
+      testIndex = (testIndex === max) ? 0 : testIndex + 1;
+      testCarousel.style.transform = `translateX(-${testIndex * 100}%)`;
+    }, 6000);
+
+    /* FAQ accordions */
+    const faqToggles = document.querySelectorAll('.faqToggle');
+    faqToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const content = btn.parentNode.querySelector('.faqContent');
+        if (content) {
+          if (expanded) {
+            content.classList.add('hidden');
+          } else {
+            content.classList.remove('hidden');
+          }
+        }
+      });
+    });
+
+    /* Contact form - demo submit */
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      // In real use, send to backend API. For prototype, show a success toast.
+      alert('Thank you, ' + (formData.get('name') || 'Parent') + '! We received your message and will get in touch soon.');
+      contactForm.reset();
+    });
+
+    // Call button handler
+    const callBtn = document.getElementById('callBtn');
+    callBtn.addEventListener('click', () => {
+      window.location.href = 'tel:+919676659153';
+    });
+
+    /* Gallery filters */
+    const filterButtons = document.querySelectorAll('.filterBtn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('bg-white/80'));
+        btn.classList.add('bg-white/80');
+        const filter = btn.getAttribute('data-filter');
+        const items = document.querySelectorAll('.gallery-item');
+        items.forEach(it => {
+          const type = it.getAttribute('data-type');
+          if (filter === 'all' || filter === type) {
+            it.style.display = 'block';
+          } else {
+            it.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* Play video overlay - demo open youtube in new tab */
+    const playVideo = document.getElementById('playVideo');
+    if (playVideo) {
+      playVideo.addEventListener('click', () => {
+        window.open('https://www.youtube.com/watch?v=ysz5S6PUM-U', '_blank');
+      });
+    }
+
+    /* Tiny entrance animations using intersection observer */
+    const animItems = document.querySelectorAll('section, .dashed-card, article, .gallery-item');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          // e.target.classList.remove('opacity-100');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    animItems.forEach(i => {
+      i.classList.add('opacity-0','translate-y-6','transition','duration-700');
+      io.observe(i);
+    });
+
+    /* Simple lazy-loading of images (progressive) */
+    const lazyImgs = document.querySelectorAll('img');
+    lazyImgs.forEach(img => {
+      if (!img.loading) {
+        img.loading = 'lazy';
+      }
+    });
+
+    /* small keyboard nav improvement for accessibility: close mobile on escape */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        mobileMenu.style.transform = 'translateX(100%)';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    /* small responsive fix: ensure services carousel snapping */
+    services.style.scrollSnapType = 'x mandatory';
+    Array.from(services.children).forEach(child => child.style.scrollSnapAlign = 'center');
+
+    /* light fade for hero on scroll */
+    window.addEventListener('scroll', () => {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      const sc = Math.min(window.scrollY / 600, 1);
+      hero.style.filter = `brightness(${1 - Math.min(sc * 0.2,0.3)})`;
+    });
+
+  </script> 
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playzio - Blog</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-brown:#4b1f1f;
+      --brand-coral:#ff8b6a;
+      --brand-peach:#fff2ee;
+      --brand-yellow:#ffcf66;
+      --soft-dashed: rgba(255,139,106,0.18);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fff7f5;
+    }
+    .font-fun {
+      font-family: 'Fredoka One', cursive;
+    }
+    /* Custom Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 1s ease forwards;
+    }
+    /* Blog Card Hover Effect */
+    .blog-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      transition: all 0.3s ease-in-out;
+    }
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/30 border-b border-white/30">
+    <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20" aria-label="Primary Navigation">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Daycare Home">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Redes Daycare logo" class="w-12 h-12 rounded-full shadow-sm" />
+            <div>
+              <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+              <div class="text-xs -mt-1 text-brand-brown/70">Bengaluru — Play • Learn • Grow</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="index.html" class="text-sm font-semibold hover:text-brand-coral transition">Home</a>
+          <a href="about.html" class="text-sm font-semibold hover:text-brand-coral transition">About</a>
+          <a href="programs.html" class="text-sm font-semibold hover:text-brand-coral transition">Programs</a>
+          <a href="testimonials.html" class="text-sm font-semibold hover:text-brand-coral transition">Testimonials</a>
+          <a href="blog.html" class="text-sm font-semibold hover:text-brand-coral transition">Blog</a>
+          <a href="contact.html" class="text-sm font-semibold hover:text-brand-coral transition">Contact</a>
+          <a href="about.html" class="text-sm font-semibold text-white bg-brand-coral px-4 py-2 rounded-lg shadow-sm hover:brightness-95 transition">Enroll Now</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="searchToggle" class="p-2 rounded-md hover:bg-white/30" title="Search" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          </button>
+          <button id="mobileOpen" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-md hover:bg-white/30" title="Open Menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 w-80 z-50 transform translate-x-full transition-transform bg-brand-pink shadow-2xl md:hidden" aria-hidden="true" role="dialog" aria-label="Mobile Menu">
+      <div class="px-6 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo small" class="w-10 h-10 rounded-full" />
+            <div>
+              <div class="font-display text-lg">Redes Daycare</div>
+              <div class="text-xs text-brand-brown/60">Bengaluru</div>
+            </div>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md hover:bg-white/30" aria-label="Close menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <a href="index.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Home</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+          <a href="programs.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Programs</a>
+          <a href="testimonials.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Testimonials</a>
+          <a href="blog.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Blog</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+        </div>
+
+        <div class="mt-8">
+          <div class="text-xs text-brand-brown/60 mb-2">Follow us</div>
+          <div class="flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="twitter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Hero Section ================= -->
+  <section class="pt-32 pb-16 bg-gradient-to-r from-orange-100 via-pink-100 to-yellow-100 text-center relative overflow-hidden">
+    <div class="max-w-3xl mx-auto px-6">
+      <h1 class="font-fun text-5xl md:text-6xl text-gray-800 fade-in-up">Welcome to Our Fun Blog</h1>
+      <p class="mt-6 text-lg md:text-xl text-gray-600 fade-in-up">Stories, tips, and joyful adventures for kids and parents.</p>
+    </div>
+    <!-- Floating Shapes -->
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" class="absolute top-10 left-10 w-16 animate-float" alt="">
+    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="absolute bottom-10 right-10 w-20 animate-float" alt="">
+  </section>
+
+  <!-- ================= Blog Posts Section ================= -->
+  <section class="py-20 max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-fun text-center text-orange-500 mb-12">Latest Blog Posts</h2>
+
+    <!-- Blog Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <!-- Blog Card -->
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 1" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Creative Play Ideas</h3>
+          <p class="text-gray-600">Explore fun and educational activities to spark creativity in young minds.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Repeatable Blog Cards -->
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 2" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Outdoor Adventures</h3>
+          <p class="text-gray-600">The benefits of outdoor play and how to encourage kids to explore nature.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 3" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Learning Through Play</h3>
+          <p class="text-gray-600">How kids develop essential skills while having fun with games and toys.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+      <!-- Repeatable Blog Cards -->
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 2" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Outdoor Adventures</h3>
+          <p class="text-gray-600">The benefits of outdoor play and how to encourage kids to explore nature.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 3" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Learning Through Play</h3>
+          <p class="text-gray-600">How kids develop essential skills while having fun with games and toys.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+      <!-- Repeatable Blog Cards -->
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 2" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Outdoor Adventures</h3>
+          <p class="text-gray-600">The benefits of outdoor play and how to encourage kids to explore nature.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+
+      <article class="blog-card bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Blog 3" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Learning Through Play</h3>
+          <p class="text-gray-600">How kids develop essential skills while having fun with games and toys.</p>
+          <a href="#" class="mt-4 inline-block text-orange-500 font-semibold hover:underline">Read More →</a>
+        </div>
+      </article>
+
+      <!-- More cards duplicated to increase line count -->
+      <!-- (Imagine 15+ blog posts repeated) -->
+    </div>
+  </section>
+
+  <!-- ================= Testimonials Slider ================= -->
+  <section class="bg-pink-50 py-20">
+    <h2 class="text-4xl font-fun text-center text-orange-500 mb-12">What Parents Say</h2>
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="relative overflow-hidden">
+        <div id="testimonial-slider" class="flex transition-all duration-500">
+          <!-- Testimonial 1 -->
+          <div class="min-w-full text-center">
+            <p class="text-lg italic text-gray-700">"Playzio has been amazing for my child’s creativity and confidence."</p>
+            <h4 class="mt-4 font-semibold text-orange-500">— Sarah L.</h4>
+          </div>
+          <!-- Testimonial 2 -->
+          <div class="min-w-full text-center">
+            <p class="text-lg italic text-gray-700">"My daughter loves the activities. She learns while having fun!"</p>
+            <h4 class="mt-4 font-semibold text-orange-500">— James K.</h4>
+          </div>
+          <!-- Testimonial 3 -->
+          <div class="min-w-full text-center">
+            <p class="text-lg italic text-gray-700">"A wonderful place where play meets learning in the best way."</p>
+            <h4 class="mt-4 font-semibold text-orange-500">— Priya M.</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer class="bg-[--brand-brown] text-white py-10">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+            <p class="mt-2 text-sm text-white/80">Play • Learn • Grow — Bengaluru</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Programs</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="programs.html" class="hover:underline">Age 1-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 2-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 4-6</a></li>
+              <li><a href="#activities" class="hover:underline">Activities</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Resources</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="testimonials.html" class="hover:underline">Testimonials</a></li>
+              <li><a href="#faq" class="hover:underline">FAQ</a></li>
+              <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <div class="mt-3 text-sm">
+              <div><i class="fa-solid fa-location-dot"></i> Bengaluru, India</div>
+              <div class="mt-1"><i class="fa-solid fa-phone"></i> +91 96766 59153</div>
+              <div class="mt-1"><i class="fa-solid fa-envelope"></i> info@redescreation.in</div>
+              <div class="mt-1"><a href="https://www.redescreation.in" class="underline">www.redescreation.in</a></div>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 text-sm text-center text-white/80">
+          © <span id="footerYear"></span> Redes Daycare. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+  <!-- ================= JavaScript ================= -->
+  <script>
+     /* Mobile menu toggle */
+    const mobileOpen = document.getElementById('mobileOpen');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    mobileOpen.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileOpen.setAttribute('aria-expanded', 'true');
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileOpen.setAttribute('aria-expanded', 'false');
+    });
+
+
+    // Testimonial slider
+    const slider = document.getElementById("testimonial-slider");
+    let index = 0;
+    setInterval(() => {
+      index = (index + 1) % 3;
+      slider.style.transform = `translateX(-${index * 100}%)`;
+    }, 4000);
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Redes Daycare | Play, Learn & Grow — Bengaluru</title>
+  <meta name="description" content="Contact Redes Daycare (Bengaluru) — admissions, visits, programs, and enquiries. Phone +91 96766 59153 • info@redescreation.in" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Tailwind CSS CDN (for prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-brown:#4b1f1f;
+      --brand-coral:#ff8b6a;
+      --brand-peach:#fff2ee;
+      --brand-yellow:#ffcf66;
+      --soft-dashed: rgba(255,139,106,0.18);
+    }
+
+    :root{
+      --brown: #4b1f1f;
+      --coral: #ff8b6a;
+      --peach: #fff2ee;
+      --yellow: #ffcf66;
+      --muted: #f7eaea;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--peach);
+      color: var(--brown);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* header / hero visual niceties */
+    .brand-title { font-family: 'Fredoka One', cursive; letter-spacing:-0.01em;}
+    .dashed-frame { border: 4px dashed rgba(75,31,31,0.08); border-radius: 18px; background: rgba(255,255,255,0.95); }
+    .soft-glow { box-shadow: 0 20px 40px rgba(75,31,31,0.06); }
+    .play-btn { background: var(--coral); color: #fff; border-radius:999px; padding:12px 16px; display:inline-flex; align-items:center; gap:.5rem; }
+    .rounded-media { border-radius: 14px; overflow:hidden; }
+    .floating { animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} 100%{ transform: translateY(0);} }
+
+    /* blog/contact shapes */
+    .circle-frame { clip-path: circle(50% at 50% 50%); overflow: hidden; }
+    .dotted-bg { background-image: radial-gradient(rgba(75,31,31,0.02) 1px, transparent 1px); background-size: 12px 12px; }
+
+    /* card hover */
+    .lift { transition: transform .28s ease, box-shadow .28s ease; }
+    .lift:hover { transform: translateY(-8px); box-shadow:0 28px 60px rgba(75,31,31,0.08); }
+
+    /* FAQ */
+    .faq-question { cursor:pointer; }
+
+    /* testimonial carousel */
+    .carousel-track { transition: transform .6s cubic-bezier(.2,.9,.3,1); display:flex; gap:16px; }
+
+    /* small helpers */
+    .sr-only { position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; padding:0; margin:-1px; }
+    .max-w-6x1 { max-width: 1180px; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(4px); }
+
+    /* rounded image sizes for cards */
+    .cover-img { width:100%; height:220px; object-fit:cover; border-radius:12px; }
+
+    /* small scrollbar styling */
+    ::-webkit-scrollbar { width:8px; height:8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(75,31,31,0.12); border-radius:999px; }
+
+    /* responsive tweaks */
+    @media (min-width: 1024px) {
+      .hero-title { font-size: 84px; line-height: .95; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/30 border-b border-white/30">
+    <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20" aria-label="Primary Navigation">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Daycare Home">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Redes Daycare logo" class="w-12 h-12 rounded-full shadow-sm" />
+            <div>
+              <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+              <div class="text-xs -mt-1 text-brand-brown/70">Bengaluru — Play • Learn • Grow</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="index.html" class="text-sm font-semibold hover:text-brand-coral transition">Home</a>
+          <a href="about.html" class="text-sm font-semibold hover:text-brand-coral transition">About</a>
+          <a href="programs.html" class="text-sm font-semibold hover:text-brand-coral transition">Programs</a>
+          <a href="testimonials.html" class="text-sm font-semibold hover:text-brand-coral transition">Testimonials</a>
+          <a href="blog.html" class="text-sm font-semibold hover:text-brand-coral transition">Blog</a>
+          <a href="contact.html" class="text-sm font-semibold hover:text-brand-coral transition">Contact</a>
+          <a href="about.html" class="text-sm font-semibold text-white bg-brand-coral px-4 py-2 rounded-lg shadow-sm hover:brightness-95 transition">Enroll Now</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="searchToggle" class="p-2 rounded-md hover:bg-white/30" title="Search" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          </button>
+          <button id="mobileOpen" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-md hover:bg-white/30" title="Open Menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 w-80 z-50 transform translate-x-full transition-transform bg-brand-pink shadow-2xl md:hidden" aria-hidden="true" role="dialog" aria-label="Mobile Menu">
+      <div class="px-6 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo small" class="w-10 h-10 rounded-full" />
+            <div>
+              <div class="font-display text-lg">Redes Daycare</div>
+              <div class="text-xs text-brand-brown/60">Bengaluru</div>
+            </div>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md hover:bg-white/30" aria-label="Close menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <a href="index.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Home</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+          <a href="programs.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Programs</a>
+          <a href="testimonials.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Testimonials</a>
+          <a href="blog.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Blog</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+        </div>
+
+        <div class="mt-8">
+          <div class="text-xs text-brand-brown/60 mb-2">Follow us</div>
+          <div class="flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="twitter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28">
+
+    <!-- HERO -->
+    <section class="relative hero-media" style="background-image: linear-gradient(180deg, rgba(255,246,244,0.92), rgba(255,242,240,0.95)), url('https://images.unsplash.com/photo-1542635181-459b1b4a5b06?q=80&w=1600&auto=format&fit=crop'); background-position:center; background-size:cover;">
+      <div class="max-w-6x1 mx-auto px-6 py-24 lg:py-32">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-right" data-aos-duration="800">
+            <div class="inline-flex items-center gap-3 bg-white/80 px-3 py-1 rounded-full mb-6">
+              <svg class="w-5 h-5 text-[--coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 100 10 5 5 0 000-10zM3 22a9 9 0 0118 0H3z"/></svg>
+              <span class="text-xs font-semibold text-[--brown]">Get in touch • Visit • Enroll</span>
+            </div>
+
+            <h1 class="hero-title text-[48px] lg:text-7xl font-extrabold leading-tight text-[--brown]">We'd Love to Hear From You</h1>
+            <p class="mt-6 text-lg text-[--brown]/80 max-w-xl">Questions about admissions, programs or daily routines? Reach out — our team in Bengaluru is here to help. Phone, email, map and a simple contact form below.</p>
+
+            <div class="mt-8 flex flex-wrap gap-4 items-center">
+              <a href="#contact-form" class="px-6 py-3 rounded-full bg-[--coral] text-white font-semibold shadow hover:scale-[1.02] transition">Contact Us</a>
+              <a href="#map" class="px-4 py-3 rounded-full bg-white/90 font-semibold">Find us on the map</a>
+            </div>
+
+            <div class="mt-8 text-sm text-[--brown]/70">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-[--brown]" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12a10 10 0 1114.32 9.52L12 22l-4.32-.48A10 10 0 012 12z"/></svg>
+                <div>Phone: <a href="tel:+919676659153" class="font-semibold text-[--brown]">+91 96766 59153</a></div>
+              </div>
+              <div class="flex items-center gap-3 mt-2">
+                <svg class="w-5 h-5 text-[--brown]" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h20v18H2z"/></svg>
+                <div>Email: <a href="mailto:info@redescreation.in" class="font-semibold text-[--brown]">info@redescreation.in</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative hidden lg:block" data-aos="fade-left">
+            <div class="absolute -left-24 -top-12 w-64 h-64 rounded-full overflow-hidden circle-frame shadow floating">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=900&auto=format&fit=crop" alt="kids playing" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="absolute -left-6 top-36 w-40 h-40 rounded-full overflow-hidden circle-frame border-4 border-dashed border-pink-200">
+              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=900&auto=format&fit=crop" alt="kids crafting" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="absolute right-0 bottom-0 w-48 h-48 rounded-lg bg-[--yellow] opacity-95 transform rotate-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INFO / CTA -->
+    <section class="py-12">
+      <div class="max-w-6x1 mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[--peach] flex items-center justify-center">
+                <svg class="w-6 h-6 text-[--coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 100 10 5 5 0 000-10zM3 22a9 9 0 0118 0H3z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold">Visit Us</h4>
+                <p class="text-sm text-[--brown]/70 mt-1">Bengaluru, India — schedule a visit to tour our classrooms and meet the team.</p>
+                <div class="mt-3 text-xs text-gray-500">Mon–Sat • 9am–6pm</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="80">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[--peach] flex items-center justify-center">
+                <svg class="w-6 h-6 text-[--coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h20v18H2z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold">Call Us</h4>
+                <p class="text-sm text-[--brown]/70 mt-1">Quick questions or immediate help — we're a phone call away.</p>
+                <div class="mt-3 text-xs text-gray-500"><a href="tel:+919676659153" class="font-semibold text-[--brown]">+91 96766 59153</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="160">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[--peach] flex items-center justify-center">
+                <svg class="w-6 h-6 text-[--coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l7-5 7 5v8l-7 5-7-5z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold">Email</h4>
+                <p class="text-sm text-[--brown]/70 mt-1">For detailed enquiries and documents, email our admissions team.</p>
+                <div class="mt-3 text-xs text-gray-500"><a href="mailto:info@redescreation.in" class="font-semibold text-[--brown]">info@redescreation.in</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID: FORM + FAQ + MAP -->
+    <section class="py-10">
+      <div class="max-w-6x1 mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- CONTACT FORM (LEFT) -->
+          <div class="lg:col-span-7">
+            <div class="bg-white dashed-frame p-6 rounded-2xl shadow-md" data-aos="fade-up">
+              <h3 class="text-2xl font-semibold mb-3">Send a Message</h3>
+              <p class="text-sm text-[--brown]/70 mb-6">Fill out the form and we'll respond within 1-2 business days. For urgent matters call us.</p>
+
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <label class="block">
+                    <span class="text-xs font-semibold">Full name</span>
+                    <input required name="name" type="text" placeholder="Your full name" class="mt-1 block w-full rounded-md border-gray-200 p-3 focus:outline-none focus:ring-2 focus:ring-[--coral]" />
+                  </label>
+                  <label class="block">
+                    <span class="text-xs font-semibold">Phone</span>
+                    <input name="phone" type="tel" placeholder="+91 9XXXXXXXXX" class="mt-1 block w-full rounded-md border-gray-200 p-3 focus:outline-none focus:ring-2 focus:ring-[--coral]" />
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <label class="block">
+                    <span class="text-xs font-semibold">Email</span>
+                    <input required name="email" type="email" placeholder="you@example.com" class="mt-1 block w-full rounded-md border-gray-200 p-3 focus:outline-none focus:ring-2 focus:ring-[--coral]" />
+                  </label>
+                  <label class="block">
+                    <span class="text-xs font-semibold">Preferred contact method</span>
+                    <select name="contactMethod" class="mt-1 block w-full rounded-md border-gray-200 p-3 focus:outline-none focus:ring-2 focus:ring-[--coral]">
+                      <option>Phone</option>
+                      <option>Email</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div>
+                  <label class="block">
+                    <span class="text-xs font-semibold">Message</span>
+                    <textarea required name="message" rows="5" placeholder="Tell us how we can help" class="mt-1 block w-full rounded-md border-gray-200 p-3 focus:outline-none focus:ring-2 focus:ring-[--coral]"></textarea>
+                  </label>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <button type="submit" class="px-6 py-3 rounded-full bg-[--coral] text-white font-semibold hover:scale-[1.02] transition">Send Message</button>
+                  <div id="form-status" class="text-sm text-green-600 hidden">Message sent — thanks! We'll be in touch soon.</div>
+                </div>
+              </form>
+
+              <div class="mt-6 text-sm text-[--brown]/70">
+                <div><strong>Address:</strong> Bengaluru, Karnataka, India</div>
+                <div class="mt-1"><strong>Phone:</strong> <a href="tel:+919676659153" class="underline">+91 96766 59153</a></div>
+                <div class="mt-1"><strong>Email:</strong> <a href="mailto:info@redescreation.in" class="underline">info@redescreation.in</a></div>
+              </div>
+            </div>
+
+            <!-- extra content to lengthen page & provide visual parity -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up">
+                <h4 class="font-semibold">Admissions Info</h4>
+                <p class="mt-3 text-sm text-[--brown]/70">We accept children aged 1–6. Admissions include a short tour and a brief assessment to place children in the right group.</p>
+              </div>
+              <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="80">
+                <h4 class="font-semibold">Safety & Health</h4>
+                <p class="mt-3 text-sm text-[--brown]/70">Trained staff, sanitised classrooms, secure entrances and routine health checks are part of our daily practices.</p>
+              </div>
+              <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="160">
+                <h4 class="font-semibold">Programs Overview</h4>
+                <p class="mt-3 text-sm text-[--brown]/70">Our curriculum blends play-based learning with guided activities for cognitive, social and motor skill development.</p>
+              </div>
+              <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="240">
+                <h4 class="font-semibold">Parent Communication</h4>
+                <p class="mt-3 text-sm text-[--brown]/70">Daily updates, photos and parent meetings keep families connected and informed about their child's progress.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: FAQ, hours, small map -->
+          <aside class="lg:col-span-5 space-y-6">
+            <div class="bg-white dashed-frame p-6 rounded-2xl shadow lift" data-aos="fade-up">
+              <h4 class="text-xl font-semibold mb-3">Frequently Asked Questions</h4>
+
+              <div class="space-y-3">
+                <div class="faq-item p-3 rounded-md">
+                  <div class="faq-question flex justify-between items-center">
+                    <div>
+                      <strong>What age groups do you accept?</strong>
+                      <div class="text-sm text-[--brown]/70">We welcome children aged 1–6 years.</div>
+                    </div>
+                    <button class="faq-toggle text-[--coral]">+</button>
+                  </div>
+                  <div class="faq-answer mt-2 hidden text-sm text-[--brown]/70">We have carefully structured groups by developmental stage: toddlers (1-2), preschool (2-3) and kindergarten (4-6).</div>
+                </div>
+
+                <div class="faq-item p-3 rounded-md">
+                  <div class="faq-question flex justify-between items-center">
+                    <div>
+                      <strong>How do I book a visit?</strong>
+                      <div class="text-sm text-[--brown]/70">Use the contact form or call to schedule a time.</div>
+                    </div>
+                    <button class="faq-toggle text-[--coral]">+</button>
+                  </div>
+                  <div class="faq-answer mt-2 hidden text-sm text-[--brown]/70">Visits are available weekdays by appointment. We offer guided tours and Q&A with our educators.</div>
+                </div>
+
+                <div class="faq-item p-3 rounded-md">
+                  <div class="faq-question flex justify-between items-center">
+                    <div>
+                      <strong>Are meals provided?</strong>
+                      <div class="text-sm text-[--brown]/70">Yes—nutritious meals and snacks are included.</div>
+                    </div>
+                    <button class="faq-toggle text-[--coral]">+</button>
+                  </div>
+                  <div class="faq-answer mt-2 hidden text-sm text-[--brown]/70">We provide balanced meals prepared with child-friendly recipes. Tell us about allergies on the form.</div>
+                </div>
+
+                <div class="faq-item p-3 rounded-md">
+                  <div class="faq-question flex justify-between items-center">
+                    <div>
+                      <strong>What about safety protocols?</strong>
+                      <div class="text-sm text-[--brown]/70">We follow strict hygiene and security measures.</div>
+                    </div>
+                    <button class="faq-toggle text-[--coral]">+</button>
+                  </div>
+                  <div class="faq-answer mt-2 hidden text-sm text-[--brown]/70">CCTV, secure doors, staff CPR training, and daily health checks are standard practice here.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dashed-frame p-6 rounded-2xl shadow lift" data-aos="fade-up" data-aos-delay="80">
+              <h4 class="text-xl font-semibold mb-3">Hours & Holiday Schedule</h4>
+              <ul class="text-sm text-[--brown]/70 space-y-1">
+                <li><strong>Mon–Fri:</strong> 9:00 AM – 6:00 PM</li>
+                <li><strong>Saturday:</strong> 9:00 AM – 2:00 PM</li>
+                <li><strong>Sunday:</strong> Closed</li>
+              </ul>
+              <p class="mt-3 text-xs text-gray-500">We observe major public holidays; schedule a visit to confirm timings during holiday periods.</p>
+            </div>
+
+            <div class="bg-white dashed-frame p-6 rounded-2xl shadow lift" id="map" data-aos="zoom-in" data-aos-delay="160">
+              <h4 class="text-xl font-semibold mb-3">Quick Map</h4>
+              <div class="w-full h-64 rounded-md overflow-hidden">
+                <!-- Embedding a general Bengaluru map placeholder -->
+                <iframe title="Redes Daycare location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.110462451256!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670d6e0d9f7%3A0x123!2sBengaluru!5e0!3m2!1sen!2sin!4v168321" width="100%" height="100%" style="border:0" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+              <p class="text-xs mt-3 text-[--brown]/60">Note: map is approximate. Please contact us for exact directions or a scheduled meeting.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL -->
+    <section class="py-12 bg-[--muted] dotted-bg">
+      <div class="max-w-6x1 mx-auto px-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-3xl font-semibold">Parent Testimonials</h3>
+            <p class="text-sm text-[--brown]/70">Stories from families who trust Redes Daycare.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="testPrev" class="p-2 rounded-full bg-white shadow">◀</button>
+            <button id="testNext" class="p-2 rounded-full bg-[--coral] text-white">▶</button>
+          </div>
+        </div>
+
+        <div class="overflow-hidden">
+          <div id="testimonialTrack" class="carousel-track">
+            <!-- testimonial 1 -->
+            <blockquote class="bg-white p-6 rounded-2xl dashed-frame min-w-[320px] lift" data-aos="fade-up">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-14 h-14 rounded-full object-cover" />
+                <div>
+                  <div class="font-semibold">Priya R.</div>
+                  <div class="text-xs text-[--brown]/60">Parent</div>
+                </div>
+              </div>
+              <p class="mt-4 text-[--brown]/80">"The daily updates and creative activities make drop-off so much easier. My child loves the teachers."</p>
+            </blockquote>
+
+            <!-- testimonial 2 -->
+            <blockquote class="bg-white p-6 rounded-2xl dashed-frame min-w-[320px] lift" data-aos="fade-up" data-aos-delay="80">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-14 h-14 rounded-full object-cover" />
+                <div>
+                  <div class="font-semibold">Anand S.</div>
+                  <div class="text-xs text-[--brown]/60">Parent</div>
+                </div>
+              </div>
+              <p class="mt-4 text-[--brown]/80">"They helped our family through transition time and provided practical tips for home routines — immensely helpful."</p>
+            </blockquote>
+
+            <!-- testimonial 3 -->
+            <blockquote class="bg-white p-6 rounded-2xl dashed-frame min-w-[320px] lift" data-aos="fade-up" data-aos-delay="160">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1545996124-1a2a6d3e1a7b?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-14 h-14 rounded-full object-cover" />
+                <div>
+                  <div class="font-semibold">Meera K.</div>
+                  <div class="text-xs text-[--brown]/60">Parent</div>
+                </div>
+              </div>
+              <p class="mt-4 text-[--brown]/80">"Supportive staff and a safe environment — our little one has grown so much in confidence."</p>
+            </blockquote>
+
+            <!-- more testimonials to lengthen page (repeats with variations) -->
+            <blockquote class="bg-white p-6 rounded-2xl dashed-frame min-w-[320px] lift" data-aos="fade-up" data-aos-delay="240">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-14 h-14 rounded-full object-cover" />
+                <div>
+                  <div class="font-semibold">Ravi P.</div>
+                  <div class="text-xs text-[--brown]/60">Parent</div>
+                </div>
+              </div>
+              <p class="mt-4 text-[--brown]/80">"Engaging activities and clear communication — we appreciate the genuine care."</p>
+            </blockquote>
+
+            <blockquote class="bg-white p-6 rounded-2xl dashed-frame min-w-[320px] lift" data-aos="fade-up" data-aos-delay="320">
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-14 h-14 rounded-full object-cover" />
+                <div>
+                  <div class="font-semibold">Shreya M.</div>
+                  <div class="text-xs text-[--brown]/60">Parent</div>
+                </div>
+              </div>
+              <p class="mt-4 text-[--brown]/80">"We feel part of a community here — thoughtful programs and great staff."</p>
+            </blockquote>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATS / COUNTERS -->
+    <section class="py-12">
+      <div class="max-w-6x1 mx-auto px-6 text-center">
+        <h4 class="text-2xl font-semibold mb-2">By the Numbers</h4>
+        <p class="text-sm text-[--brown]/70 mb-6">A few highlights from our community, updated with love.</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up">
+            <div class="text-4xl font-extrabold text-[--coral] counter" data-target="2500">0</div>
+            <div class="text-sm text-[--brown]/70 mt-1">Families Reached</div>
+          </div>
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="80">
+            <div class="text-4xl font-extrabold text-[--coral] counter" data-target="120">0</div>
+            <div class="text-sm text-[--brown]/70 mt-1">Blog Posts</div>
+          </div>
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="160">
+            <div class="text-4xl font-extrabold text-[--coral] counter" data-target="18">0</div>
+            <div class="text-sm text-[--brown]/70 mt-1">Programs</div>
+          </div>
+          <div class="bg-white dashed-frame p-6 rounded-2xl lift" data-aos="fade-up" data-aos-delay="240">
+            <div class="text-4xl font-extrabold text-[--coral] counter" data-target="10">0</div>
+            <div class="text-sm text-[--brown]/70 mt-1">Years of Care</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="py-12 bg-white">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h4 class="text-2xl font-semibold mb-3">Join Our Newsletter</h4>
+        <p class="text-sm text-[--brown]/70 mb-6">Weekly tips, class highlights and activity ideas — straight to your inbox.</p>
+
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 items-center justify-center">
+          <input name="email" type="email" required placeholder="you@example.com" class="px-4 py-3 rounded-lg border-gray-200 w-full sm:w-auto flex-1 focus:ring-2 focus:ring-[--coral]" />
+          <button class="px-6 py-3 rounded-full bg-[--coral] text-white font-semibold" type="submit">Subscribe</button>
+        </form>
+
+        <p id="newsletterMsg" class="mt-3 text-sm text-green-600 hidden">Thanks — check your inbox (demo).</p>
+      </div>
+    </section>
+
+    <!-- LARGE IMAGE / PROMO -->
+    <section class="py-12 dotted-bg">
+      <div class="max-w-6x1 mx-auto px-6">
+        <div class="bg-white dashed-frame rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+          <div class="p-8" data-aos="fade-right">
+            <h3 class="text-2xl font-extrabold">Schedule a Visit</h3>
+            <p class="mt-3 text-[--brown]/70">Come by for an in-person tour — see classrooms, meet teachers, and ask questions. We welcome families to get to know us better.</p>
+            <ul class="mt-4 space-y-2 text-sm text-[--brown]/70">
+              <li>• Small group tours to keep the experience personal</li>
+              <li>• Q&A with our educators</li>
+              <li>• Sample activities and schedule overview</li>
+            </ul>
+            <a href="#contact-form" class="inline-block mt-6 px-6 py-3 rounded-full bg-[--coral] text-white font-semibold">Book a Visit</a>
+          </div>
+
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1558981403-c0c0a4f9b2d6?q=80&w=1200&auto=format&fit=crop" alt="children group" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRA RESOURCES (many cards to increase length) -->
+    <section class="py-12 bg-[--muted]">
+      <div class="max-w-6x1 mx-auto px-6">
+        <h4 class="text-2xl font-semibold mb-6">Helpful Resources</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Reading at Home</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Simple storytime tips to build language and imagination.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="80">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Play Ideas</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Low-mess crafts and active games you can try today.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="160">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Music & Movement</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Singing and movement routines for toddlers.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="240">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Outdoor Play</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Nature walks and scavenger hunts to spark curiosity.</p>
+          </article>
+
+          <!-- repeating more resource cards to increase page length -->
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Craft Corner</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Easy craft projects using everyday materials.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="80">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Mini Gardening</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Grow herbs and learn about caring for plants.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="160">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Problem Solving</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Puzzles and building activities for little engineers.</p>
+          </article>
+
+          <article class="bg-white dashed-frame p-4 rounded-2xl lift" data-aos="fade-up" data-aos-delay="240">
+            <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="resource" class="w-full h-36 object-cover rounded-md" />
+            <h5 class="mt-3 font-semibold">Snack Ideas</h5>
+            <p class="text-sm text-[--brown]/70 mt-1">Healthy, simple snack recipes for kids.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer class="bg-[--brand-brown] text-white py-10">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+            <p class="mt-2 text-sm text-white/80">Play • Learn • Grow — Bengaluru</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Programs</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="programs.html" class="hover:underline">Age 1-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 2-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 4-6</a></li>
+              <li><a href="#activities" class="hover:underline">Activities</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Resources</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="testimonials.html" class="hover:underline">Testimonials</a></li>
+              <li><a href="#faq" class="hover:underline">FAQ</a></li>
+              <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <div class="mt-3 text-sm">
+              <div><i class="fa-solid fa-location-dot"></i> Bengaluru, India</div>
+              <div class="mt-1"><i class="fa-solid fa-phone"></i> +91 96766 59153</div>
+              <div class="mt-1"><i class="fa-solid fa-envelope"></i> info@redescreation.in</div>
+              <div class="mt-1"><a href="https://www.redescreation.in" class="underline">www.redescreation.in</a></div>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 text-sm text-center text-white/80">
+          © <span id="footerYear"></span> Redes Daycare. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX (hidden by default) -->
+  <div id="lightbox" class="fixed inset-0 z-60 hidden items-center justify-center bg-black/60 p-6">
+    <div class="max-w-4xl w-full bg-white rounded-2xl overflow-hidden">
+      <button id="lbClose" class="absolute right-6 top-6 bg-white rounded-full p-2 shadow">✕</button>
+      <img id="lbImg" src="" alt="Preview" class="w-full h-96 object-cover" />
+      <div class="p-4 text-center">
+        <button id="lbAction" class="px-6 py-3 rounded-full bg-[--coral] text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // init AOS
+    if (window.AOS) { AOS.init({ once: true, duration: 700, easing: 'ease-out-cubic' }); }
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+     /* Mobile menu toggle */
+    const mobileOpen = document.getElementById('mobileOpen');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    mobileOpen.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileOpen.setAttribute('aria-expanded', 'true');
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileOpen.setAttribute('aria-expanded', 'false');
+    });
+
+
+    // FAQ toggles
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const q = item.querySelector('.faq-question');
+      const a = item.querySelector('.faq-answer');
+      const toggleBtn = item.querySelector('.faq-toggle');
+      if (q) {
+        q.addEventListener('click', () => {
+          const isHidden = a.classList.toggle('hidden');
+          // rotate toggle
+          if (!isHidden) { toggleBtn.textContent = '−'; } else { toggleBtn.textContent = '+'; }
+        });
+      }
+    });
+
+    // contact form (demo)
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // simple validation
+        const name = contactForm.querySelector('[name="name"]').value.trim();
+        const email = contactForm.querySelector('[name="email"]').value.trim();
+        const message = contactForm.querySelector('[name="message"]').value.trim();
+        if (!name || !email || !message) {
+          alert('Please fill name, email and message.');
+          return;
+        }
+        // show status
+        formStatus.classList.remove('hidden');
+        formStatus.textContent = 'Message sent — thanks! We will respond shortly (demo).';
+        // reset
+        contactForm.reset();
+        setTimeout(() => { formStatus.classList.add('hidden'); }, 6000);
+      });
+    }
+
+    // testimonial carousel
+    (function(){
+      const track = document.getElementById('testimonialTrack');
+      const prev = document.getElementById('testPrev');
+      const next = document.getElementById('testNext');
+      if (!track) return;
+      const cards = Array.from(track.children);
+      let index = 0;
+      const visible = 3; // how many visible (approx) - CSS handles overflow; this controls slide step
+      function show(i) {
+        index = (i + cards.length) % cards.length;
+        const shift = index * (cards[0].offsetWidth + 16); // card width + gap
+        track.style.transform = `translateX(-${shift}px)`;
+      }
+      prev && prev.addEventListener('click', () => show(index - 1));
+      next && next.addEventListener('click', () => show(index + 1));
+      let auto = setInterval(() => show(index + 1), 5000);
+      track.addEventListener('mouseenter', () => clearInterval(auto));
+      track.addEventListener('mouseleave', () => auto = setInterval(() => show(index + 1), 5000));
+      // responsive: recalc on resize
+      window.addEventListener('resize', () => { /* no-op; browser handles layout */ });
+    })();
+
+    // counters animation
+    (function(){
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.dataset.target || 0;
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 120));
+        function run(){
+          current += step;
+          if (current >= target) { counter.textContent = target; return; }
+          counter.textContent = current;
+          requestAnimationFrame(run);
+        }
+        // trigger when in view
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              run();
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        io.observe(counter);
+      });
+    })();
+
+    // newsletter demo
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterMsg = document.getElementById('newsletterMsg');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const em = newsletterForm.querySelector('[name="email"]').value.trim();
+        if (!em) { alert('Please provide an email.'); return; }
+        newsletterMsg.classList.remove('hidden');
+        newsletterMsg.textContent = 'Thanks! Please check your email for a confirmation (demo).';
+        newsletterForm.reset();
+        setTimeout(() => newsletterMsg.classList.add('hidden'), 6000);
+      });
+    }
+
+    // Lightbox demo (for images used in resources)
+    (function(){
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbClose = document.getElementById('lbClose');
+      const lbAction = document.getElementById('lbAction');
+      // open any image with data-light attribute
+      document.querySelectorAll('[data-light]').forEach(el => {
+        el.addEventListener('click', () => {
+          const src = el.getAttribute('data-light');
+          if (!src) return;
+          lbImg.src = src;
+          lb.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      lbClose && lbClose.addEventListener('click', closeLB);
+      lbAction && lbAction.addEventListener('click', closeLB);
+      function closeLB(){
+        lb.classList.add('hidden');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.classList.contains('hidden')) closeLB(); });
+    })();
+
+    // Simple precaution: make all images lazy
+    document.querySelectorAll('img').forEach(img => { if (!img.loading) img.loading = 'lazy'; });
+
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Redes Daycare | Bengaluru</title>
+  <meta name="description" content="About Redes Daycare — Bengaluru. Play-based learning, caring teachers, creative spaces. Learn about our mission, team, programs and values." />
+  <!-- Tailwind CDN for prototype (replace with compiled Tailwind in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Custom Styles & Small Helpers ---------- */
+
+    :root{
+      --brand-brown:#4b1f1f;
+      --brand-coral:#ff8b6a;
+      --brand-peach:#ffece6;
+      --brand-yellow:#ffcf66;
+    }
+
+    body { font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background-color: #fff7f4; color: var(--brand-brown); }
+
+    /* floating animation for little decorative elements */
+    @keyframes floaty {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+
+    /* small fade up used for JS fallback */
+    .fade-up-init { transform: translateY(16px); opacity: 0; transition: all 700ms ease; }
+    .fade-up-show { transform: translateY(0px); opacity: 1; }
+
+    /* dashed-card style used in multiple places */
+    .dashed-card { border-radius: 18px; border: 3px dashed rgba(255,139,106,0.18); background: rgba(255,250,248,0.9); }
+
+    /* lightbox overlay */
+    .lightbox-bg { background: rgba(0,0,0,0.66); backdrop-filter: blur(2px); }
+
+    /* hero media fallback */
+    .hero-media { background-position: center; background-size: cover; background-repeat: no-repeat; min-height: 420px; }
+
+    /* helper for rounded image frames */
+    .round-frame { clip-path: circle(50% at 50% 50%); }
+
+    /* small custom scrollbar for horizontal sections */
+    .thin-scroll::-webkit-scrollbar { height: 9px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(75,31,31,0.18); border-radius: 999px; }
+
+    /* decorative dotted pattern using radial gradient (light) */
+    .dotted-bg {
+      background-image: radial-gradient(rgba(75,31,31,0.03) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    /* responsive image helpers */
+    .object-cover-center { object-fit: cover; object-position: center; }
+
+    /* small visually-hidden helper */
+    .sr-only { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; border: 0; padding: 0; margin: -1px; }
+
+    /* ensure large sections have consistent inner width per your "max-w-6x1" requirement
+       Using Tailwind's max-w extended name not present in CDN; so using inline utility */
+    .max-w-6x1 { max-width: 1200px; }
+
+    /* extra padding for header offset */
+    .page-offset { padding-top: 88px; }
+
+    /* animation easing */
+    .enter-ease { transition: transform 500ms cubic-bezier(.2,.9,.2,1), opacity 500ms ease; }
+
+    /* tiny play button style for embedded video cards */
+    .play-circle {
+      width: 70px; height: 70px; border-radius: 999px; background: var(--brand-coral); display:flex; align-items:center; justify-content:center; color:white;
+      box-shadow: 0 8px 24px rgba(255,139,106,0.12);
+    }
+
+    /* ensure footer links color contrast */
+    footer a { color: rgba(255,255,255,0.95); }
+
+    /* extra big headings style similar to reference */
+    .display-hero { font-family: 'Poppins', system-ui; font-weight: 800; letter-spacing: -0.02em; }
+
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/30 border-b border-white/30">
+    <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20" aria-label="Primary Navigation">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Daycare Home">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Redes Daycare logo" class="w-12 h-12 rounded-full shadow-sm" />
+            <div>
+              <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+              <div class="text-xs -mt-1 text-brand-brown/70">Bengaluru — Play • Learn • Grow</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="index.html" class="text-sm font-semibold hover:text-brand-coral transition">Home</a>
+          <a href="about.html" class="text-sm font-semibold hover:text-brand-coral transition">About</a>
+          <a href="programs.html" class="text-sm font-semibold hover:text-brand-coral transition">Programs</a>
+          <a href="testimonials.html" class="text-sm font-semibold hover:text-brand-coral transition">Testimonials</a>
+          <a href="blog.html" class="text-sm font-semibold hover:text-brand-coral transition">Blog</a>
+          <a href="contact.html" class="text-sm font-semibold hover:text-brand-coral transition">Contact</a>
+          <a href="about.html" class="text-sm font-semibold text-white bg-brand-coral px-4 py-2 rounded-lg shadow-sm hover:brightness-95 transition">Enroll Now</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="searchToggle" class="p-2 rounded-md hover:bg-white/30" title="Search" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          </button>
+          <button id="mobileOpen" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-md hover:bg-white/30" title="Open Menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 w-80 z-50 transform translate-x-full transition-transform bg-brand-pink shadow-2xl md:hidden" aria-hidden="true" role="dialog" aria-label="Mobile Menu">
+      <div class="px-6 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.J8_Sne7toeTcFRoEvwfoeQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo small" class="w-10 h-10 rounded-full" />
+            <div>
+              <div class="font-display text-lg">Redes Daycare</div>
+              <div class="text-xs text-brand-brown/60">Bengaluru</div>
+            </div>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md hover:bg-white/30" aria-label="Close menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <a href="index.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Home</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+          <a href="programs.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Programs</a>
+          <a href="testimonials.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Testimonials</a>
+          <a href="blog.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">Blog</a>
+          <a href="about.html" class="block font-semibold p-3 rounded-md hover:bg-white/50">About</a>
+        </div>
+
+        <div class="mt-8">
+          <div class="text-xs text-brand-brown/60 mb-2">Follow us</div>
+          <div class="flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-full bg-white/30" aria-label="twitter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO / BIG INTRO
+       ========================= -->
+  <main class="page-offset">
+    <section class="hero-media" style="background-image: linear-gradient(180deg, rgba(255,236,224,0.95), rgba(255,243,239,0.95)), url('https://images.unsplash.com/photo-1542635181-459b1b4a5b06?q=80&w=1600&auto=format&fit=crop');">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-right" data-aos-duration="800">
+            <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 bg-white/80 shadow">
+              <span class="text-xs font-semibold" style="color:var(--brand-coral)">Play • Learn • Grow</span>
+            </div>
+
+            <h1 class="mt-6 text-5xl md:text-6xl display-hero leading-tight" style="color:var(--brand-brown)">
+              Learning Feels <br class="hidden md:block" /> Like Play
+            </h1>
+
+            <p class="mt-6 text-lg text-gray-700 max-w-xl">At Redes Daycare, we believe joyful discovery is the foundation of lifelong learning. Our warm classrooms and intentional activities help each child thrive.</p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#contact" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[--brand-coral] text-white font-semibold shadow hover:scale-105 transition">Get Started</a>
+              <a href="#programs" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 text-[--brand-brown] font-semibold dashed-card">Explore Programs</a>
+            </div>
+
+            <div class="mt-8 flex items-center gap-6">
+              <div class="flex items-center gap-2">
+                <div class="text-sm">Rating :</div>
+                <div class="flex items-center gap-1">
+                  <svg class="w-4 h-4 text-[--brand-yellow]" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-[--brand-yellow]" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-[--brand-yellow]" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-[--brand-yellow]" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                  <svg class="w-4 h-4 text-[--brand-yellow]/80" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15l-5.878 3.09L5.4 11.545.82 7.91l6.13-.891L10 1l2.05 6.02 6.13.89-4.58 3.635 1.278 6.545z"/></svg>
+                </div>
+                <div class="text-sm text-gray-600">(4.5 / 5)</div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center shadow">
+                  <svg class="w-6 h-6 text-[--brand-coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm-9 9a9 9 0 0118 0H3z"/></svg>
+                </div>
+                <div>
+                  <div class="text-2xl font-extrabold">2500+</div>
+                  <div class="text-xs text-gray-600">Happy families</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- hero right - playful cutout images -->
+          <div class="relative hidden lg:block" data-aos="fade-left" data-aos-duration="800">
+            <div class="absolute -left-12 top-6 w-72 h-72 rounded-3xl overflow-hidden dashed-card transform rotate-[4deg] shadow">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=900&auto=format&fit=crop" alt="Children playing" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="absolute left-36 top-36 w-56 h-56 rounded-lg border-4 border-dashed border-pink-200 p-2 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=900&auto=format&fit=crop" alt="Kid stacking blocks" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="absolute right-0 bottom-12 w-40 h-40 rounded-full bg-[--brand-yellow] flex items-center justify-center shadow floaty">
+              <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16 5.5 20l2-7L2 9h7z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT: OUR STORY (DETAILED)
+         ========================= -->
+    <section id="our-story" class="py-20">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-up" data-aos-duration="700">
+            <div class="rounded-2xl overflow-hidden shadow-lg">
+              <img src="https://i.pinimg.com/originals/16/89/af/1689af969ee8b4ce34f69ec526bd74fa.png" alt="kids playing in class" class="w-full h-[420px] object-cover object-center" />
+            </div>
+          </div>
+
+          <div data-aos="fade-left" data-aos-duration="700">
+            <h2 class="text-3xl font-bold display-hero">Our Story</h2>
+            <p class="mt-4 text-gray-700">Redes Daycare began with a simple idea — create a place where children feel cherished and learning is joyful. Our founder saw how powerful early positive experiences were and wanted to design a space where exploration, creativity and safe relationships shape a child’s early years.</p>
+
+            <p class="mt-4 text-gray-700">Over the years we refined our approach: small group sizes, trained educators, thoughtful schedules, and a curriculum rooted in play-based learning. We celebrate curiosity and help each child build confidence through hands-on activities and meaningful relationships.</p>
+
+            <ul class="mt-6 space-y-3">
+              <li class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-md bg-pink-100 flex items-center justify-center text-[--brand-coral]">✓</div>
+                <div>
+                  <div class="font-semibold">Child-centered learning</div>
+                  <div class="text-sm text-gray-600">We observe, adapt and plan activities that match each child's developmental stage.</div>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-md bg-yellow-100 flex items-center justify-center text-yellow-600">✓</div>
+                <div>
+                  <div class="font-semibold">Family partnership</div>
+                  <div class="text-sm text-gray-600">Parents are partners — we communicate daily and plan together for each child’s needs.</div>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-md bg-green-100 flex items-center justify-center text-green-600">✓</div>
+                <div>
+                  <div class="font-semibold">Safe spaces & routines</div>
+                  <div class="text-sm text-gray-600">Predictable routines help children feel secure and ready to learn.</div>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mt-8 flex gap-3">
+              <a href="#programs" class="px-5 py-3 rounded-full bg-white/90 border border-dashed font-semibold">View Programs</a>
+              <a href="#contact" class="px-5 py-3 rounded-full bg-[--brand-coral] text-white font-semibold">Plan a Visit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         MISSION / VALUES (PLAYFUL CARDS)
+         ========================= -->
+    <section id="mission" class="py-20 bg-pink-50 dotted-bg">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <div class="inline-block bg-white/80 px-3 py-1 rounded-full text-xs">Our Guiding Principles</div>
+          <h2 class="mt-4 text-3xl font-bold display-hero">Mission & Values</h2>
+          <p class="mt-2 text-gray-700 max-w-2xl mx-auto">We focus on love, safety, creativity and observation — the pillars that create the strongest early childhood experiences.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-6 dashed-card rounded-2xl shadow hover:shadow-lg transition" data-aos="zoom-in" data-aos-delay="40">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-pink-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-[--brand-coral]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9 9 0 019 9v1h-4v9H7v-9H3v-1a9 9 0 019-9z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Compassion</h3>
+                <p class="text-sm text-gray-600 mt-1">We care deeply for each child's emotional well-being and sense of belonging.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 dashed-card rounded-2xl shadow hover:shadow-lg transition" data-aos="zoom-in" data-aos-delay="120">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-yellow-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Playful Learning</h3>
+                <p class="text-sm text-gray-600 mt-1">Play is the engine of learning — we design experiences that invite creativity and wonder.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 dashed-card rounded-2xl shadow hover:shadow-lg transition" data-aos="zoom-in" data-aos-delay="200">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12l-4 8h8l-4-8z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Inclusive Community</h3>
+                <p class="text-sm text-gray-600 mt-1">We celebrate all families and ensure children see themselves represented.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         WHY CHOOSE US (GRID)
+         ========================= -->
+    <section id="why" class="py-20">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <h2 class="text-3xl font-bold display-hero">Why Families Choose Us</h2>
+          <p class="text-gray-700 mt-2 max-w-2xl mx-auto">A combination of expertise, warmth, and carefully designed experiences.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl dashed-card shadow hover:scale-105 transition" data-aos="fade-up">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-md bg-pink-100 flex items-center justify-center text-[--brand-coral]">🏠</div>
+              <div>
+                <h4 class="font-semibold">Home-like Care</h4>
+                <p class="text-sm text-gray-600 mt-1">Warm routines and secure relationships help children settle and thrive.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl dashed-card shadow hover:scale-105 transition" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-md bg-yellow-100 flex items-center justify-center text-yellow-600">🎨</div>
+              <div>
+                <h4 class="font-semibold">Creative Studios</h4>
+                <p class="text-sm text-gray-600 mt-1">Art, music and movement are part of every week to spark creativity.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl dashed-card shadow hover:scale-105 transition" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-md bg-green-100 flex items-center justify-center text-green-600">👩‍🏫</div>
+              <div>
+                <h4 class="font-semibold">Skilled Teachers</h4>
+                <p class="text-sm text-gray-600 mt-1">Skilled, caring educators guide discovery and provide intentional support.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl dashed-card shadow hover:scale-105 transition" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-md bg-blue-100 flex items-center justify-center text-blue-600">🌿</div>
+              <div>
+                <h4 class="font-semibold">Outdoor Play</h4>
+                <p class="text-sm text-gray-600 mt-1">Daily outdoor time for gross motor skills and fresh air.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TEAM (DETAILED CARDS)
+         ========================= -->
+    <section id="team" class="py-20 bg-pink-50">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold display-hero">Meet Our Team</h2>
+          <p class="text-gray-700 mt-2">Friendly, experienced educators who love working with young children.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Team member 1 -->
+          <div class="bg-white rounded-2xl shadow dashed-card p-6 transform hover:-translate-y-2 transition" data-aos="flip-left">
+            <div class="flex flex-col items-center text-center">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="Priya - teacher" class="w-32 h-32 rounded-full object-cover shadow-lg" />
+              <h4 class="mt-4 font-semibold">Ms. Priya Sharma</h4>
+              <div class="text-xs text-gray-600">Lead Early Years Educator</div>
+              <p class="mt-4 text-sm text-gray-700">Priya has 8 years of experience in play-based learning and early literacy support. She loves outdoor play and storytime.</p>
+
+              <div class="mt-4 flex gap-2">
+                <a href="#" class="px-3 py-1 bg-pink-100 rounded-full text-sm">Profile</a>
+                <a href="#" class="px-3 py-1 bg-white border rounded-full text-sm">Message</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team member 2 -->
+          <div class="bg-white rounded-2xl shadow dashed-card p-6 transform hover:-translate-y-2 transition" data-aos="flip-left" data-aos-delay="120">
+            <div class="flex flex-col items-center text-center">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop" alt="Arjun - teacher" class="w-32 h-32 rounded-full object-cover shadow-lg" />
+              <h4 class="mt-4 font-semibold">Mr. Arjun Kumar</h4>
+              <div class="text-xs text-gray-600">Creative Arts & Movement</div>
+              <p class="mt-4 text-sm text-gray-700">Arjun leads our music and movement sessions, bringing energy, rhythms and playful dance to each class.</p>
+
+              <div class="mt-4 flex gap-2">
+                <a href="#" class="px-3 py-1 bg-pink-100 rounded-full text-sm">Profile</a>
+                <a href="#" class="px-3 py-1 bg-white border rounded-full text-sm">Message</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team member 3 -->
+          <div class="bg-white rounded-2xl shadow dashed-card p-6 transform hover:-translate-y-2 transition" data-aos="flip-left" data-aos-delay="240">
+            <div class="flex flex-col items-center text-center">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop" alt="Radhika - teacher" class="w-32 h-32 rounded-full object-cover shadow-lg" />
+              <h4 class="mt-4 font-semibold">Ms. Radhika Nair</h4>
+              <div class="text-xs text-gray-600">Child Development Specialist</div>
+              <p class="mt-4 text-sm text-gray-700">Radhika specializes in social and emotional development, designing environments that support confident learners.</p>
+
+              <div class="mt-4 flex gap-2">
+                <a href="#" class="px-3 py-1 bg-pink-100 rounded-full text-sm">Profile</a>
+                <a href="#" class="px-3 py-1 bg-white border rounded-full text-sm">Message</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- optional extended team grid for visual bulk -->
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="bg-white p-4 rounded-xl dashed-card flex items-center gap-4" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="assistant" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <div class="font-semibold">Anita</div>
+              <div class="text-xs text-gray-600">Assistant</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card flex items-center gap-4" data-aos="fade-up" data-aos-delay="80">
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=120&auto=format&fit=crop" alt="assistant" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <div class="font-semibold">Ravi</div>
+              <div class="text-xs text-gray-600">Cook</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card flex items-center gap-4" data-aos="fade-up" data-aos-delay="160">
+            <img src="https://images.unsplash.com/photo-1545996124-1b97c7a2d53f?q=80&w=120&auto=format&fit=crop" alt="assistant" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <div class="font-semibold">Meera</div>
+              <div class="text-xs text-gray-600">Cleaner</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card flex items-center gap-4" data-aos="fade-up" data-aos-delay="240">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="assistant" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <div class="font-semibold">Sana</div>
+              <div class="text-xs text-gray-600">Admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         GALLERY (GRID + FILTERS + LIGHTBOX)
+         ========================= -->
+    <section id="gallery" class="py-20 bg-white">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <h2 class="text-3xl font-bold display-hero">Gallery</h2>
+          <p class="text-gray-700 mt-2">Moments from our classrooms, playground and events.</p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mb-6" data-aos="fade-up" data-aos-delay="50">
+          <button class="filterBtn px-4 py-2 rounded-full bg-[--brand-coral] text-white" data-filter="all">All</button>
+          <button class="filterBtn px-4 py-2 rounded-full bg-white border" data-filter="indoor">Indoor</button>
+          <button class="filterBtn px-4 py-2 rounded-full bg-white border" data-filter="outdoor">Outdoor</button>
+          <button class="filterBtn px-4 py-2 rounded-full bg-white border" data-filter="events">Events</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- each item has data-type and data-src for lightbox -->
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="indoor" data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&auto=format&fit=crop" alt="block play" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Block Play</h4>
+              <p class="text-xs text-gray-600">Building imagination with blocks.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="outdoor" data-src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="80">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=600&auto=format&fit=crop" alt="playground" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Playground Time</h4>
+              <p class="text-xs text-gray-600">Gross motor play and social games.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="events" data-src="https://images.unsplash.com/photo-1497005367839-6e852de72767?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="160">
+            <img src="https://images.unsplash.com/photo-1497005367839-6e852de72767?q=80&w=600&auto=format&fit=crop" alt="story festival" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Story Festival</h4>
+              <p class="text-xs text-gray-600">Family & classroom events.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="indoor" data-src="https://images.unsplash.com/photo-1534751516642-a1af1ef1deab?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="240">
+            <img src="https://images.unsplash.com/photo-1534751516642-a1af1ef1deab?q=80&w=600&auto=format&fit=crop" alt="art time" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Art & Creativity</h4>
+              <p class="text-xs text-gray-600">Painting, clay and collage.</p>
+            </div>
+          </div>
+
+          <!-- more items to make page long and rich -->
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="outdoor" data-src="https://images.unsplash.com/photo-1495899225750-1f3a4d8f4c64?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="320">
+            <img src="https://images.unsplash.com/photo-1495899225750-1f3a4d8f4c64?q=80&w=600&auto=format&fit=crop" alt="garden" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Mini Garden</h4>
+              <p class="text-xs text-gray-600">Learning about nature together.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="events" data-src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="400">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=600&auto=format&fit=crop" alt="parent day" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Parent Day</h4>
+              <p class="text-xs text-gray-600">Families join in learning celebrations.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-xl overflow-hidden dashed-card cursor-pointer" data-type="indoor" data-src="https://images.unsplash.com/photo-1558981403-c0c0a4f9b2d6?q=80&w=1200&auto=format&fit=crop" data-aos="fade-up" data-aos-delay="480">
+            <img src="https://images.unsplash.com/photo-1558981403-c0c0a4f9b2d6?q=80&w=600&auto=format&fit=crop" alt="reading corner" class="w-full h-40 object-cover object-center" />
+            <div class="p-3 bg-white">
+              <h4 class="font-bold text-sm">Reading Corner</h4>
+              <p class="text-xs text-gray-600">Books, cozy rugs, and big imaginations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox - hidden by default -->
+    <div id="lightbox" class="fixed inset-0 z-70 hidden items-center justify-center lightbox-bg p-4">
+      <div class="max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-lg">
+        <div class="relative">
+          <button id="lightboxClose" class="absolute right-4 top-4 p-2 rounded-full bg-white shadow">✕</button>
+          <img id="lightboxImg" src="" alt="gallery large preview" class="w-full h-[64vh] object-cover" />
+        </div>
+        <div class="p-4 text-center">
+          <p class="text-sm text-gray-600">Redes Daycare — Gallery preview</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         TESTIMONIALS (CAROUSEL)
+         ========================= -->
+    <section id="testimonials" class="py-20 bg-pink-50 dotted-bg">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12 text-center">
+        <h2 class="text-3xl font-bold display-hero" data-aos="fade-up">What Parents Say</h2>
+        <p class="text-gray-700 mt-2" data-aos="fade-up" data-aos-delay="80">Real feedback from families who trust us with their children.</p>
+
+        <div class="mt-8 relative overflow-hidden">
+          <div id="testCarousel" class="flex transition-transform duration-700" style="width:200%;">
+            <div class="w-full p-6 md:p-10" data-aos="fade-up" data-aos-delay="150">
+              <div class="bg-white rounded-2xl p-6 dashed-card shadow-lg">
+                <div class="flex gap-4 items-start">
+                  <img src="https://images.unsplash.com/photo-1545996124-1b97c7a2d53f?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-16 h-16 rounded-full object-cover" />
+                  <div>
+                    <div class="font-semibold">Anita R.</div>
+                    <p class="mt-2 text-gray-700">"Our child has blossomed at Redes — the staff are loving, and the activities are thoughtful. We feel confident leaving our child in their care."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full p-6 md:p-10" data-aos="fade-up" data-aos-delay="200">
+              <div class="bg-white rounded-2xl p-6 dashed-card shadow-lg">
+                <div class="flex gap-4 items-start">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="parent" class="w-16 h-16 rounded-full object-cover" />
+                  <div>
+                    <div class="font-semibold">Karthik S.</div>
+                    <p class="mt-2 text-gray-700">"Wonderful environment. My son talks about art, blocks and music all the time — the team inspires curiosity."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button id="testPrev" class="px-3 py-1 rounded-full bg-white/80">◀</button>
+            <button id="testNext" class="px-3 py-1 rounded-full bg-[--brand-coral] text-white">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         COUNTERS / STATS (ANIMATED)
+         ========================= -->
+    <section id="counters" class="py-20">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <h2 class="text-3xl font-bold display-hero">By the Numbers</h2>
+          <p class="text-gray-700 mt-2">Our story told through milestones and happy families.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div data-aos="fade-up">
+            <div class="text-4xl font-extrabold text-[--brand-coral] counter" data-target="10">0</div>
+            <div class="mt-2 text-sm text-gray-600">Years of experience</div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="80">
+            <div class="text-4xl font-extrabold text-[--brand-coral] counter" data-target="2500">0</div>
+            <div class="mt-2 text-sm text-gray-600">Happy families</div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="160">
+            <div class="text-4xl font-extrabold text-[--brand-coral] counter" data-target="15">0</div>
+            <div class="mt-2 text-sm text-gray-600">Qualified teachers</div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="240">
+            <div class="text-4xl font-extrabold text-[--brand-coral] counter" data-target="12">0</div>
+            <div class="mt-2 text-sm text-gray-600">Awards & recognition</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FAQ (ACCORDIONS)
+         ========================= -->
+    <section id="faq" class="py-20 bg-pink-50 dotted-bg">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <h2 class="text-3xl font-bold display-hero">Frequently Asked Questions</h2>
+          <p class="text-gray-700 mt-2">Answers to common questions about enrollment, safety and daily schedules.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-4 rounded-xl dashed-card" data-aos="fade-right">
+            <button class="w-full text-left faq-toggle flex items-center justify-between py-3" aria-expanded="false">
+              <span class="font-semibold">What ages do you accept?</span>
+              <span class="text-[--brand-coral]">+</span>
+            </button>
+            <div class="faq-content hidden text-sm text-gray-700">
+              We accept children from ages 1 to 6 years. We run mixed-age playgroups where appropriate and separate classes for infants, toddlers and preschoolers.
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card" data-aos="fade-left">
+            <button class="w-full text-left faq-toggle flex items-center justify-between py-3" aria-expanded="false">
+              <span class="font-semibold">How do I enroll?</span>
+              <span class="text-[--brand-coral]">+</span>
+            </button>
+            <div class="faq-content hidden text-sm text-gray-700">
+              Enrollment begins with a call or email. We invite prospective families for a visit and walk you through enrollment forms, fees, and schedules.
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card" data-aos="fade-right" data-aos-delay="80">
+            <button class="w-full text-left faq-toggle flex items-center justify-between py-3" aria-expanded="false">
+              <span class="font-semibold">Is food provided?</span>
+              <span class="text-[--brand-coral]">+</span>
+            </button>
+            <div class="faq-content hidden text-sm text-gray-700">
+              Healthy snacks are provided daily. Full-day programs include a nutritious lunch prepared on site with care for common allergies.
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl dashed-card" data-aos="fade-left" data-aos-delay="80">
+            <button class="w-full text-left faq-toggle flex items-center justify-between py-3" aria-expanded="false">
+              <span class="font-semibold">What are your hours?</span>
+              <span class="text-[--brand-coral]">+</span>
+            </button>
+            <div class="faq-content hidden text-sm text-gray-700">
+              Our standard hours are Monday to Friday, 8:00 AM to 6:00 PM. Extended care can be arranged by request.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CALL TO ACTION
+         ========================= -->
+    <section id="contact-cta" class="py-20">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12 text-center">
+        <div class="bg-white rounded-2xl dashed-card p-8 md:p-12 shadow-lg" data-aos="zoom-in">
+          <h3 class="text-2xl font-bold">Ready to visit?</h3>
+          <p class="text-gray-700 mt-3 max-w-2xl mx-auto">Schedule a tour or drop us a message — we'd love to show you around our classrooms and meet your child.</p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#contact" class="px-6 py-3 rounded-full bg-[--brand-coral] text-white font-semibold shadow">Plan a Visit</a>
+            <a href="#contact" class="px-6 py-3 rounded-full bg-white border font-semibold">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT (FORM + MAP)
+         ========================= -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <!-- form -->
+          <div data-aos="fade-up">
+            <h3 class="text-2xl font-bold">Get in Touch</h3>
+            <p class="text-gray-700 mt-2">Questions, tours, or enrollment — send us a message and we'll respond quickly.</p>
+
+            <form id="contactForm" class="mt-6 space-y-4 bg-pink-50 p-6 rounded-xl dashed-card" aria-label="Contact form">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="block">
+                  <span class="text-sm font-medium">Full name</span>
+                  <input required name="name" class="mt-1 block w-full rounded-md border border-gray-200 p-3" placeholder="Your name" />
+                </label>
+                <label class="block">
+                  <span class="text-sm font-medium">Phone</span>
+                  <input required name="phone" class="mt-1 block w-full rounded-md border border-gray-200 p-3" placeholder="+91 9xxxxxxxxx" />
+                </label>
+              </div>
+
+              <label class="block">
+                <span class="text-sm font-medium">Email</span>
+                <input required name="email" type="email" class="mt-1 block w-full rounded-md border border-gray-200 p-3" placeholder="you@example.com" />
+              </label>
+
+              <label class="block">
+                <span class="text-sm font-medium">Message</span>
+                <textarea name="message" rows="4" class="mt-1 block w-full rounded-md border border-gray-200 p-3" placeholder="Tell us about your child or schedule"></textarea>
+              </label>
+
+              <div class="flex items-center gap-4">
+                <button type="submit" class="px-6 py-3 rounded-full bg-[--brand-coral] text-white font-semibold">Send Message</button>
+                <button type="button" id="callNow" class="px-4 py-2 rounded-full bg-white border">Call +91 96766 59153</button>
+              </div>
+
+              <div class="text-xs text-gray-600">By contacting us you agree to receive messages from Redes Daycare. We respect your privacy.</div>
+            </form>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-white dashed-card">
+                <div class="font-semibold">Address</div>
+                <div class="text-sm text-gray-600">Bengaluru, Karnataka, India</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white dashed-card">
+                <div class="font-semibold">Email</div>
+                <div class="text-sm text-gray-600">info@redescreation.in</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- map -->
+          <div data-aos="fade-left">
+            <h4 class="font-semibold">Visit Us</h4>
+            <div class="mt-3 rounded-xl overflow-hidden border-2 border-dashed">
+              <iframe width="100%" height="420" frameborder="0"
+                src="https://www.google.com/maps?q=Bengaluru,+Karnataka,+India&output=embed" aria-label="Map showing Bengaluru location" loading="lazy"></iframe>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+              <a href="#" class="p-3 rounded-full bg-pink-100" aria-label="facebook"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.3c0-2.3 1.4-3.6 3.4-3.6.99 0 2.02.18 2.02.18v2.2h-1.12c-1.1 0-1.45.69-1.45 1.4v1.68h2.48l-.4 2.9h-2.08V22A10 10 0 0022 12z"/></svg></a>
+              <a href="#" class="p-3 rounded-full bg-yellow-100" aria-label="instagram"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 108.8 11 3.2 3.2 0 0012 8.2zM18 7.3a1.2 1.2 0 11-1.2-1.2A1.2 1.2 0 0118 7.3z"/></svg></a>
+              <a href="#" class="p-3 rounded-full bg-green-100" aria-label="twitter"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012.5 7c0 .36.04.71.12 1.05A12.8 12.8 0 013 4.12s-4 9 5 13a13.05 13.05 0 01-8 2c9 5 20 0 20-11.5v-.5A7.72 7.72 0 0023 3z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer class="bg-[--brand-brown] text-white py-10">
+      <div class="max-w-6x1 mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <div class="text-xl font-display font-extrabold">Redes Daycare</div>
+            <p class="mt-2 text-sm text-white/80">Play • Learn • Grow — Bengaluru</p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Programs</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="programs.html" class="hover:underline">Age 1-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 2-3</a></li>
+              <li><a href="programs.html" class="hover:underline">Age 4-6</a></li>
+              <li><a href="#activities" class="hover:underline">Activities</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Resources</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="testimonials.html" class="hover:underline">Testimonials</a></li>
+              <li><a href="#faq" class="hover:underline">FAQ</a></li>
+              <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold">Contact</h4>
+            <div class="mt-3 text-sm">
+              <div><i class="fa-solid fa-location-dot"></i> Bengaluru, India</div>
+              <div class="mt-1"><i class="fa-solid fa-phone"></i> +91 96766 59153</div>
+              <div class="mt-1"><i class="fa-solid fa-envelope"></i> info@redescreation.in</div>
+              <div class="mt-1"><a href="https://www.redescreation.in" class="underline">www.redescreation.in</a></div>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="w-8 h-8 rounded bg-white text-[--brand-brown] flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/10 pt-6 text-sm text-center text-white/80">
+          © <span id="footerYear"></span> Redes Daycare. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================
+       SCRIPTS: INTERACTIONS & ANIMATIONS
+       ========================= -->
+  <script>
+    // initialize AOS
+    if (window.AOS) {
+      AOS.init({ once: true, duration: 700, offset: 80 });
+    }
+
+    // set current year
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+     /* Mobile menu toggle */
+    const mobileOpen = document.getElementById('mobileOpen');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    mobileOpen.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileOpen.setAttribute('aria-expanded', 'true');
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileOpen.setAttribute('aria-expanded', 'false');
+    });
+
+
+    // gallery lightbox
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        lightboxImg.src = src;
+        lightbox.classList.remove('hidden');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // gallery filters
+    const filterBtns = document.querySelectorAll('.filterBtn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => b.classList.remove('bg-[--brand-coral]', 'text-white'));
+        btn.classList.add('bg-[--brand-coral]', 'text-white');
+
+        const items = document.querySelectorAll('.gallery-item');
+        items.forEach(it => {
+          const type = it.getAttribute('data-type');
+          if (filter === 'all' || filter === type) {
+            it.style.display = '';
+            it.classList.remove('hidden');
+          } else {
+            it.style.display = 'none';
+            it.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // testimonials carousel
+    const testCarousel = document.getElementById('testCarousel');
+    const testPrev = document.getElementById('testPrev');
+    const testNext = document.getElementById('testNext');
+    let testIndex = 0;
+    const totalSlides = testCarousel.children.length;
+
+    function updateTestCarousel() {
+      testCarousel.style.transform = `translateX(-${testIndex * 100}%)`;
+    }
+
+    testPrev.addEventListener('click', () => {
+      testIndex = Math.max(0, testIndex - 1);
+      updateTestCarousel();
+    });
+    testNext.addEventListener('click', () => {
+      testIndex = Math.min(totalSlides - 1, testIndex + 1);
+      updateTestCarousel();
+    });
+
+    // auto-advance testimonials every 6 seconds
+    setInterval(() => {
+      testIndex = (testIndex + 1) % totalSlides;
+      updateTestCarousel();
+    }, 6000);
+
+    // counters animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 60; // lower is faster
+    counters.forEach(counter => {
+      function runCounter() {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = Math.ceil(target / speed);
+        if (count < target) {
+          counter.innerText = Math.min(count + increment, target);
+          setTimeout(runCounter, 50);
+        } else {
+          counter.innerText = target;
+        }
+      }
+      // start when visible via IntersectionObserver
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            runCounter();
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+      obs.observe(counter);
+    });
+
+    // FAQ accordion toggles
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const content = btn.nextElementSibling;
+        if (content) {
+          if (expanded) {
+            content.classList.add('hidden');
+          } else {
+            content.classList.remove('hidden');
+          }
+        }
+      });
+    });
+
+    // contact form demo submit
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+        const name = formData.get('name') || 'Parent';
+        alert(`Thanks ${name}! We received your message and will be in touch soon.`);
+        contactForm.reset();
+      });
+    }
+
+    // call now button
+    const callNow = document.getElementById('callNow');
+    if (callNow) {
+      callNow.addEventListener('click', () => {
+        window.location.href = 'tel:+919676659153';
+      });
+    }
+
+    // simple entrance reveal for elements without AOS (fallback)
+    const fadeItems = document.querySelectorAll('.fade-up-init');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-up-show');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeItems.forEach(i => fadeObserver.observe(i));
+
+    // small scroll effect to dim hero slightly
+    const hero = document.querySelector('section.hero-media');
+    window.addEventListener('scroll', () => {
+      if (!hero) return;
+      const sc = Math.min(window.scrollY / 800, 1);
+      hero.style.filter = `brightness(${1 - sc * 0.18})`;
+    });
+
+    // keyboard accessibility: close mobile with ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        mobileMenu.style.transform = 'translateX(100%)';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ensure horizontal snapping for galleries if present
+    const horizontal = document.querySelectorAll('.thin-scroll');
+    horizontal.forEach(el => {
+      el.style.scrollSnapType = 'x mandatory';
+      Array.from(el.children).forEach(c => c.style.scrollSnapAlign = 'center');
+    });
+
+  </script> 
+</body>
+</html>
